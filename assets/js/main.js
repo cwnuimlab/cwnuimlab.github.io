@@ -1,11 +1,165 @@
 "use strict";
-const menu=document.querySelector(".menu-toggle"),nav=document.querySelector(".main-nav");
-menu?.addEventListener("click",()=>{let open=menu.getAttribute("aria-expanded")!=="true";menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"메뉴 닫기":"메뉴 열기");nav.classList.toggle("open",open)});
-document.querySelectorAll(".sub-toggle").forEach(b=>{b.addEventListener("click",e=>{e.stopPropagation();let open=b.getAttribute("aria-expanded")!=="true";document.querySelectorAll(".sub-toggle").forEach(t=>{t.setAttribute("aria-expanded","false");t.parentElement.classList.remove("open")});b.setAttribute("aria-expanded",String(open));b.parentElement.classList.toggle("open",open)})});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){menu?.setAttribute("aria-expanded","false");nav?.classList.remove("open");document.querySelectorAll(".sub-toggle").forEach(b=>{b.setAttribute("aria-expanded","false");b.parentElement.classList.remove("open")})}});
-document.querySelectorAll(".source-img").forEach(img=>{img.tabIndex=0;img.setAttribute("role","button");img.setAttribute("aria-label",(img.alt||"이미지")+" 확대");const zoom=()=>{const d=document.querySelector(".photo-dialog");if(!d?.showModal)return;d.querySelector("img").src=img.currentSrc||img.src;d.querySelector("img").alt=img.alt;d.querySelector("p").textContent=img.alt;d.showModal()};img.addEventListener("click",zoom);img.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();zoom()}});img.addEventListener("error",()=>{const p=document.createElement("p");p.className="image-missing";p.textContent="이미지를 불러올 수 없습니다: "+img.alt;img.replaceWith(p)},{once:true})});
-const dialog=document.querySelector(".photo-dialog");document.querySelector(".dialog-close")?.addEventListener("click",()=>dialog.close());dialog?.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
-document.querySelectorAll(".video-launch").forEach(b=>{b.addEventListener("click",()=>{const id=b.dataset.video;if(!/^[\w-]{11}$/.test(id))return;const iframe=document.createElement("iframe");iframe.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1";iframe.title=b.getAttribute("aria-label");iframe.allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";iframe.allowFullscreen=true;b.parentElement.replaceChildren(iframe)})});
-const search=document.querySelector("#pub-search"),year=document.querySelector("#pub-year");
-function filter(){const q=search.value.trim().toLowerCase(),y=year.value;let count=0;document.querySelectorAll(".pub-item").forEach(p=>{p.hidden=!(p.textContent.toLowerCase().includes(q)&&(!y||p.dataset.year===y));if(!p.hidden)count++});document.querySelectorAll(".pub-year").forEach(g=>{g.hidden=!g.querySelector(".pub-item:not([hidden])")});document.querySelectorAll(".pub-category").forEach(g=>{g.hidden=!g.querySelector(".pub-item:not([hidden])")});document.querySelector("#pub-count").textContent=count+"건";document.querySelector(".no-results").hidden=count!==0}
-if(search&&year){search.addEventListener("input",filter);year.addEventListener("change",filter);filter()}
+(()=>{
+  const panels=[...document.querySelectorAll("[data-page]")], routes=new Set(panels.map(p=>p.dataset.page));
+  const header=document.querySelector(".site-header"), nav=document.querySelector(".main-nav"), menu=document.querySelector(".menu-toggle");
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+  let active="home", currentRoute="", frame=0, routeTimer=0;
+  history.scrollRestoration="manual";
+  const behavior=()=>reduce.matches?"auto":"smooth";
+  const getRoute=(hash=location.hash)=>{
+    const [p,section]=hash.replace(/^#/,"").split("/");
+    return routes.has(p)?{page:p,section:section||""}:{page:"home",section:""};
+  };
+  function closeMenu(){
+    nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-label","메뉴 열기");
+    document.querySelectorAll(".nav-item.open").forEach(n=>n.classList.remove("open"));
+    document.querySelectorAll(".nav-expand").forEach(b=>b.setAttribute("aria-expanded","false"));
+  }
+  menu.addEventListener("click",()=>{
+    const open=nav.classList.toggle("open");
+    menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"메뉴 닫기":"메뉴 열기");
+  });
+  document.querySelectorAll(".nav-expand").forEach(b=>{
+    b.addEventListener("click",e=>{
+      e.stopPropagation();let n=b.closest(".nav-item"),open=!n.classList.contains("open");
+      document.querySelectorAll(".nav-item.open").forEach(x=>x.classList.remove("open"));
+      document.querySelectorAll(".nav-expand").forEach(x=>x.setAttribute("aria-expanded","false"));
+      n.classList.remove("dismissed");n.classList.toggle("open",open);b.setAttribute("aria-expanded",String(open));
+    });
+  });
+  document.querySelectorAll(".nav-item").forEach(n=>{
+    n.addEventListener("pointerleave",()=>n.classList.remove("dismissed"));
+    n.addEventListener("focusout",e=>{if(!n.contains(e.relatedTarget))n.classList.remove("dismissed")});
+  });
+  document.addEventListener("pointerdown",e=>{if(!header.contains(e.target))closeMenu()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+  function activeSection(section){
+    const panel=document.querySelector('[data-page="'+active+'"]');
+    panel?.querySelectorAll("[data-subnav]").forEach(a=>{
+      const selected=a.dataset.subnav===section;
+      a.classList.toggle("active",selected);
+      if(selected)a.setAttribute("aria-current","location");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  function updateScroll(){
+    frame=0;
+    const back=document.querySelector(".back-top");if(back)back.hidden=scrollY<500;
+    const panel=document.querySelector('[data-page="'+active+'"]');
+    if(!panel||active==="home")return;
+    const sections=[...panel.querySelectorAll("[data-section]:not([hidden])")];
+    if(!sections.length)return;
+    const top=(header?.offsetHeight||0)+(panel.querySelector(".section-navigation")?.offsetHeight||0)+40;
+    let name=sections[0].dataset.section;
+    for(const section of sections){if(section.getBoundingClientRect().top<=top)name=section.dataset.section;else break}
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-10)name=sections.at(-1).dataset.section;
+    activeSection(name);
+  }
+  function scheduleScroll(){if(!frame)frame=requestAnimationFrame(updateScroll)}
+  addEventListener("scroll",scheduleScroll,{passive:true});
+  addEventListener("resize",scheduleScroll,{passive:true});
+  function jump(panel,section,smooth){
+    const target=section?document.getElementById(active+"-"+section):null;
+    const offset=(header?.offsetHeight||0)+(panel.querySelector(".section-navigation")?.offsetHeight||0)+18;
+    scrollTo({top:target?Math.max(0,target.getBoundingClientRect().top+scrollY-offset):0,behavior:smooth?behavior():"instant"});
+    if(target)activeSection(section);else activeSection(panel.querySelector("[data-section]")?.dataset.section||"");
+    scheduleScroll();
+  }
+  const revealObserver="IntersectionObserver" in window&&!reduce.matches?new IntersectionObserver(entries=>{
+    for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add("appeared");revealObserver.unobserve(entry.target)}
+  },{threshold:.07}):null;
+  function show({page,section},smooth=false){
+    const panel=panels.find(p=>p.dataset.page===page),switched=active!==page;
+    if(!panel)return;
+    panels.forEach(p=>p.hidden=p!==panel);
+    for(const a of document.querySelectorAll("[data-main-nav]")){
+      const yes=a.dataset.mainNav===page;
+      a.classList.toggle("active",yes);if(yes)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+    }
+    active=page;currentRoute=page+(section?"/"+section:"");
+    document.title=(page==="home"?"IMLab":panel.getAttribute("aria-label")+" | IMLab")+" · 국립창원대학교";
+    closeMenu();
+    if(switched&&!reduce.matches){panel.classList.remove("enter");void panel.offsetWidth;panel.classList.add("enter")}
+    if(revealObserver)panel.querySelectorAll(".home-section:not(.appeared),.content-section:not(.appeared)").forEach(x=>revealObserver.observe(x));
+    clearTimeout(routeTimer);
+    // A page switch resets immediately; the in-page navigation is the smooth transition.
+    if(switched)scrollTo({top:0,behavior:"instant"});
+    requestAnimationFrame(()=>jump(panel,section,smooth&&!switched));
+    if(document.querySelector(".media-dialog")?.open)document.querySelector(".media-dialog").close();
+  }
+  function navigate(hash){
+    const r=getRoute(hash);
+    const dest="#"+r.page+(r.section?"/"+r.section:"");
+    if(location.hash!==dest)history.pushState(null,"",dest);
+    show(r,true);
+  }
+  document.addEventListener("click",e=>{
+    const a=e.target.closest('a[href^="#"]');if(!a)return;
+    const href=a.getAttribute("href");
+    if(!routes.has(href.slice(1).split("/")[0]))return;
+    if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    const n=a.closest(".nav-item");if(n)n.classList.add("dismissed");
+    navigate(href);
+  });
+  addEventListener("hashchange",()=>{const r=getRoute();if(r.page+(r.section?"/"+r.section:"")!==currentRoute)show(r,false)});
+  addEventListener("popstate",()=>{const r=getRoute();if(r.page+(r.section?"/"+r.section:"")!==currentRoute)show(r,false)});
+  // Research field showcase: click, keyboard navigation, and polite auto rotation.
+  const topicTabs=[...document.querySelectorAll("[data-topic]")],topicPanels=[...document.querySelectorAll("[role=tabpanel]")];
+  let topicIndex=0,topicTouched=false,topicHover=false;
+  const topics=document.querySelector(".topics");
+  function chooseTopic(i,focus=false){
+    if(!topicTabs.length)return;topicIndex=(i+topicTabs.length)%topicTabs.length;
+    topicTabs.forEach((t,j)=>{t.setAttribute("aria-selected",String(j===topicIndex));t.tabIndex=j===topicIndex?0:-1});
+    topicPanels.forEach((p,j)=>p.hidden=j!==topicIndex);
+    if(focus)topicTabs[topicIndex].focus();
+  }
+  topicTabs.forEach((b,i)=>{
+    b.addEventListener("click",()=>{topicTouched=true;chooseTopic(i)});
+    b.addEventListener("keydown",e=>{
+      if(!["ArrowDown","ArrowRight","ArrowUp","ArrowLeft","Home","End"].includes(e.key))return;
+      e.preventDefault();topicTouched=true;
+      const n=e.key==="Home"?0:e.key==="End"?topicTabs.length-1:i+(e.key==="ArrowRight"||e.key==="ArrowDown"?1:-1);
+      chooseTopic(n,true);
+    });
+  });
+  topics?.addEventListener("pointerenter",()=>topicHover=true);
+  topics?.addEventListener("pointerleave",()=>topicHover=false);
+  topics?.addEventListener("focusin",()=>topicHover=true);
+  topics?.addEventListener("focusout",e=>{if(!topics.contains(e.relatedTarget))topicHover=false});
+  setInterval(()=>{if(active==="home"&&topics&&!topicTouched&&!topicHover&&!document.hidden&&!reduce.matches){const r=topics.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)chooseTopic(topicIndex+1)}},7500);
+  // Photos and videos use one accessible dialog, with no autoplaying third-party frames before a click.
+  const dialog=document.querySelector(".media-dialog"),content=dialog.querySelector(".dialog-content");
+  let trigger=null;
+  function openMedia(button){
+    trigger=button;content.replaceChildren();
+    if(button.dataset.video&&/^[\w-]{11}$/.test(button.dataset.video)){
+      const frame=document.createElement("iframe");frame.src="https://www.youtube-nocookie.com/embed/"+button.dataset.video+"?autoplay=1&rel=0";
+      frame.title=button.getAttribute("aria-label")||"Research video";frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";frame.allowFullscreen=true;content.append(frame);
+    }else{
+      const img=document.createElement("img");img.src=button.dataset.image;img.alt=button.dataset.caption||"IMLab 원본 이미지";
+      content.append(img);if(button.dataset.caption){const p=document.createElement("p");p.textContent=button.dataset.caption;content.append(p)}
+    }
+    if(!dialog.open)dialog.showModal();dialog.querySelector(".dialog-close").focus();
+  }
+  document.addEventListener("click",e=>{const b=e.target.closest("button[data-image],button[data-video]");if(b)openMedia(b)});
+  dialog.querySelector(".dialog-close").addEventListener("click",()=>dialog.close());
+  dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
+  dialog.addEventListener("close",()=>{content.replaceChildren();trigger?.focus();trigger=null});
+  document.querySelector(".back-top")?.addEventListener("click",()=>scrollTo({top:0,behavior:behavior()}));
+  // One publication filter across all categories and years.
+  const search=document.querySelector("#pub-search"),year=document.querySelector("#pub-year");
+  function filter(){
+    const q=search.value.trim().toLocaleLowerCase(),y=year.value;let count=0;
+    document.querySelectorAll(".pub-item").forEach(p=>{p.hidden=!(p.textContent.toLocaleLowerCase().includes(q)&&(!y||p.dataset.year===y));if(!p.hidden)count++});
+    document.querySelectorAll(".pub-year").forEach(g=>g.hidden=!g.querySelector(".pub-item:not([hidden])"));
+    document.querySelectorAll(".pub-category").forEach(g=>g.hidden=!g.querySelector(".pub-item:not([hidden])"));
+    // Retain the category headings even if no results, but hide empty lists.
+    document.querySelector("#pub-count").textContent=count+"건";
+    document.querySelector(".no-results").hidden=count!==0;
+    scheduleScroll();
+  }
+  if(search&&year){search.addEventListener("input",filter);year.addEventListener("change",filter);filter()}
+  // Deep links from the old URLs and address-bar hashes open the correct parent page.
+  show(getRoute(),false);
+})();

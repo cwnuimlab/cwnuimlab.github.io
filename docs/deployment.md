@@ -28,4 +28,4 @@ Pages Actions 배포 성공 확인 후 https://cwnuimlab.github.io/ 접속. HTTP
 ## 오류
 인증: cwnuimlab 계정 또는 대상 저장소 write 권한. Pages 설정 불가: 관리자 권한 필요. 404: main/root, index.html, .nojekyll 및 배포 로그 확인. 이미지: image-manifest.json에서 실패 URL과 위치 확인 후 실제 원본 제공·교체. 충돌: git diff 및 git status 확인 후 안전하게 병합.
 
-현재 실제 목표 URL은 HTTP 200 및 Jekyll 기본 README 페이지를 반환했다. 기존 GitHub Pages가 작동하는 것으로 보이지만 인증된 Settings 확인은 하지 못했다. Push 권한 확보 후 실제 신규 페이지 배포 확인이 필요.
+2026-12-23: cwnuimlab 소유 계정으로 main 브랜치에 배포 완료. 배포 URL은 https://cwnuimlab.github.io/ 이며 기존 README 기본 페이지가 아닌 IMLab Home을 반환하는 것을 확인했다. 기존 Pages 설정과 Git 이력은 보존했다.

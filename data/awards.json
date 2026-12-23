@@ -1,37 +1,6 @@
 {
   "sections": [
     {
-      "id": "h.511c3a66152e9eab_0",
-      "heading": "",
-      "columns": [
-        {
-          "html": "<img src=\"@/assets/images/gallery/gallery-052-85c1d07acf.jpg\" alt=\"딥러닝 서버 - 바로AI alpha 4000\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"689\" class=\"source-img \"><p>딥러닝 서버 - 바로AI alpha 4000</p>",
-          "text": "딥러닝 서버 - 바로AI alpha 4000",
-          "image_count": 1,
-          "video_count": 0
-        },
-        {
-          "html": "<img src=\"@/assets/images/gallery/gallery-053-05f5906785.jpg\" alt=\"Nvidia Jetson AGX Xavier Dev. Kit (x 14)\" loading=\"lazy\" decoding=\"async\" width=\"960\" height=\"533\" class=\"source-img \"><p>Nvidia Jetson AGX Xavier Dev. Kit (x 14)</p>",
-          "text": "Nvidia Jetson AGX Xavier Dev. Kit (x 14)",
-          "image_count": 1,
-          "video_count": 0
-        },
-        {
-          "html": "<img src=\"@/assets/images/gallery/gallery-054-998aad7b75.jpg\" alt=\"Mac Mini (x2)\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"721\" class=\"source-img \"><p>Mac Mini (x2)</p>",
-          "text": "Mac Mini (x2)",
-          "image_count": 1,
-          "video_count": 0
-        },
-        {
-          "html": "<img src=\"@/assets/images/gallery/gallery-055-484a4bc328.jpg\" alt=\"GoPro Max\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"722\" class=\"source-img \"><p>GoPro Max</p>",
-          "text": "GoPro Max",
-          "image_count": 1,
-          "video_count": 0
-        }
-      ],
-      "source": "https://sites.google.com/view/cwnu-imlab/gallery"
-    },
-    {
       "id": "h.7e41c84206898e08_81",
       "heading": "[연구실 수상 내용]",
       "columns": [

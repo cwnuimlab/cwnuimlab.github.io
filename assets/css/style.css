@@ -6,3 +6,33 @@
 /* Korean titles wrap at word boundaries; long citation URLs may still wrap. */
 .hero{background-position:center;background-size:cover;background-repeat:no-repeat}.intro-copy h2{font-size:clamp(1.4rem,2.15vw,1.85rem);word-break:keep-all}.intro-copy p,.hero-description,.contact-card p{word-break:keep-all;overflow-wrap:break-word}
 @media(max-width:640px){.hero{background-position:62% center}.intro-copy h2{font-size:1.55rem}}
+
+/* 2026.12 revision: compact academic navigation and content-first layouts. */
+:root{--wrap:1240px;--header:76px;--paper:#f4f8fb}
+html{scroll-padding-top:calc(var(--header) + 78px)}
+.hero{width:min(100%,1400px);margin:0 auto;min-height:clamp(450px,40vw,610px);border-bottom-width:3px}
+.hero-copy{padding-block:56px}
+.page-head{padding-block:42px 34px;background:#f5f9fc}
+.page-head h1{font-size:clamp(2rem,3.5vw,3.25rem)}
+.section-title h2{font-size:clamp(1.55rem,2.65vw,2.2rem)}
+.research-card .source-img{object-fit:contain;background:#fff}
+.research-card{border-radius:8px}
+.research-card:hover{border-color:#8bafc7}
+.recent-paper{position:relative;margin:0!important;padding:16px 2px 17px;border-bottom:1px solid var(--line);max-width:none!important}
+.paper-meta{font-size:.85rem;font-weight:750;color:var(--blue-dark)}
+.recent-paper .inline-link{display:inline-block;margin-top:4px;line-height:1.45}
+.source-section h2,.pub-category h2{letter-spacing:-.025em}
+.section-nav{position:sticky;z-index:20;top:var(--header);background:white;display:flex;align-items:center;gap:8px;overflow-x:auto;white-space:nowrap;padding:10px 0;margin:0 0 25px;border-bottom:1px solid var(--line);scrollbar-width:thin}
+.section-nav a{display:block;flex:0 0 auto;padding:7px 13px;color:var(--blue-dark);border:1px solid var(--line);border-radius:4px;font-size:.9rem;font-weight:650;text-decoration:none}
+.section-nav a:hover,.section-nav a:focus-visible{background:#eaf4fa;border-color:#7eafca}
+.project-list{padding:16px 0 20px;margin-bottom:24px}
+.project-list h2{border-bottom:2px solid var(--blue);padding-bottom:12px;margin-bottom:4px}
+.project-list p.project-entry{display:grid;grid-template-columns:135px minmax(0,1fr);gap:12px;padding:14px 0;line-height:1.6}
+.project-period{color:var(--blue-dark);font-weight:700;font-size:.92rem;font-variant-numeric:tabular-nums}
+.pub-category h2{background:none;border-bottom:2px solid #c6dbe8}
+.pub-year h3{font-variant-numeric:tabular-nums}
+.profile-grid .source-img{border-radius:6px}
+.profile-grid .source-col:nth-child(2)>ul:first-of-type{margin-block:.8rem;padding-left:1.2rem}
+.source-section h2[id],.source-section h3[id],.pub-category[id]{scroll-margin-top:12px}
+@media(max-width:970px){:root{--header:74px}.hero{min-height:500px}}
+@media(max-width:640px){.hero-copy{padding-block:48px}.project-list p.project-entry{grid-template-columns:minmax(0,1fr);gap:3px}.section-nav a{font-size:.85rem;padding:6px 10px}.recent-paper{padding-block:13px}.page-head{padding-block:25px 28px}}

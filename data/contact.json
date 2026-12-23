@@ -1,0 +1,36 @@
+{
+  "sections": [
+    {
+      "id": "h.757cb182efa127bb_19",
+      "heading": "Contact",
+      "columns": [
+        {
+          "html": "<h2 id=\"h.yzcln498upiq\"><strong>Contact</strong></h2><p>교수 연구실: 국립창원대학교 국제교류원(사림아너스) 203호<br>학생 연구실: 4호관(EON관) 201호·202호</p><br>",
+          "text": "Contact교수 연구실: 국립창원대학교 국제교류원(사림아너스) 203호학생 연구실: 4호관(EON관) 201호·202호",
+          "image_count": 0,
+          "video_count": 0
+        }
+      ],
+      "source": "https://sites.google.com/view/cwnu-imlab/home"
+    },
+    {
+      "id": "h.4a0b4b3b447a9d7e_28",
+      "heading": "",
+      "columns": [
+        {
+          "html": "<a class=\"button secondary\" href=\"@/members/professors/\">교수 소개</a>",
+          "text": "교수 소개",
+          "image_count": 0,
+          "video_count": 0
+        },
+        {
+          "html": "<a class=\"button secondary\" href=\"@/members/\">연구원 소개</a>",
+          "text": "연구원 소개",
+          "image_count": 0,
+          "video_count": 0
+        }
+      ],
+      "source": "https://sites.google.com/view/cwnu-imlab/home"
+    }
+  ]
+}

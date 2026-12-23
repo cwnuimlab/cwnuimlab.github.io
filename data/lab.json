@@ -1,0 +1,189 @@
+{
+  "title": "IMLab | Intelligent & Immersive Media Lab.지능형 실감미디어 연구실",
+  "source": "https://sites.google.com/view/cwnu-imlab/home",
+  "sections": [
+    {
+      "id": "h.bc60bf872fe36_12",
+      "heading": "",
+      "columns": [
+        {
+          "html": "<h1 id=\"h.a4ppq65ztep5\"><strong>IMLab | Intelligent &amp; Immersive Media Lab.</strong></h1><h1 id=\"h.p_H3fnKfK1MmDU\"><strong>지능형 실감미디어 연구실</strong></h1>",
+          "text": "IMLab | Intelligent & Immersive Media Lab.지능형 실감미디어 연구실",
+          "image_count": 0,
+          "video_count": 0
+        }
+      ],
+      "source": "https://sites.google.com/view/cwnu-imlab/home"
+    },
+    {
+      "id": "h.31e18fda5c714d5f_0",
+      "heading": "국립창원대학교 지능형 실감미디어 연구실",
+      "columns": [
+        {
+          "html": "<h2 id=\"h.xqnhei9trdvl\"><strong>국립창원대학교 지능형 실감미디어 연구실</strong></h2><p>인공지능과 컴퓨터비전으로 현실을 이해하고, XR과 디지털 트윈을 통해 현실과 가상 세계를 연결합니다.</p><p>이를 기반으로 생성형 AI와 인간·컴퓨터 상호작용 기술을 융합하여 새로운 실감형 경험을 구현합니다.</p><p>나아가 교육·훈련, 산업 현장, 문화 콘텐츠 등 다양한 분야에 적용할 수 있는 차세대 지능형 실감미디어 기술을 연구합니다.</p><br>",
+          "text": "국립창원대학교 지능형 실감미디어 연구실인공지능과 컴퓨터비전으로 현실을 이해하고, XR과 디지털 트윈을 통해 현실과 가상 세계를 연결합니다.이를 기반으로 생성형 AI와 인간·컴퓨터 상호작용 기술을 융합하여 새로운 실감형 경험을 구현합니다.나아가 교육·훈련, 산업 현장, 문화 콘텐츠 등 다양한 분야에 적용할 수 있는 차세대 지능형 실감미디어 기술을 연구합니다.",
+          "image_count": 0,
+          "video_count": 0
+        },
+        {
+          "html": "<img src=\"@/assets/images/home/home-002-4691c75657.png\" alt=\"IMLab 원본 이미지\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"761\" class=\"source-img \">",
+          "text": "",
+          "image_count": 1,
+          "video_count": 0
+        }
+      ],
+      "source": "https://sites.google.com/view/cwnu-imlab/home"
+    },
+    {
+      "id": "h.757cb182efa127bb_7",
+      "heading": "Research Overview",
+      "columns": [
+        {
+          "html": "<h2 id=\"h.lusjqg3gx391\"><strong>Research Overview</strong></h2>",
+          "text": "Research Overview",
+          "image_count": 0,
+          "video_count": 0
+        }
+      ],
+      "source": "https://sites.google.com/view/cwnu-imlab/home"
+    },
+    {
+      "id": "h.599df53cde50b28b_0",
+      "heading": "Spatial AI & Computer Vision",
+      "columns": [
+        {
+          "html": "<img src=\"@/assets/images/research/research-003-43b5e7bbdc.png\" alt=\"Spatial AI &amp; Computer Vision\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"720\" class=\"source-img \"><h2 id=\"h.lgwhm22t51bg\"><strong>Spatial AI &amp; Computer Vision</strong></h2><p>위성영상 분석, 3차원 환경 재구성, 동작 인식과 공간 이해를 연구합니다.</p>",
+          "text": "Spatial AI & Computer Vision위성영상 분석, 3차원 환경 재구성, 동작 인식과 공간 이해를 연구합니다.",
+          "image_count": 1,
+          "video_count": 0
+        },
+        {
+          "html": "<img src=\"@/assets/images/research/research-004-ba28c7e59c.png\" alt=\"XR &amp; Digital Twins\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"720\" class=\"source-img \"><h2 id=\"h.vnbdqehgoyp6\"><strong>XR &amp; Digital Twins</strong></h2><p>AR·VR·MR, 원격 협업과 실감형 시뮬레이션을 교육·훈련 및 산업 유지보수에 적용합니다.</p>",
+          "text": "XR & Digital TwinsAR·VR·MR, 원격 협업과 실감형 시뮬레이션을 교육·훈련 및 산업 유지보수에 적용합니다.",
+          "image_count": 1,
+          "video_count": 0
+        },
+        {
+          "html": "<img src=\"@/assets/images/research/research-005-75bac728ff.png\" alt=\"Generative AI &amp; Interaction\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"720\" class=\"source-img \"><h2 id=\"h.baaqrdyc48eo\"><strong>Generative AI &amp; Interaction</strong></h2><p>LLM·RAG 기반 어시스턴트와 자연어 인터페이스로 사람과 가상환경의 상호작용을 확장합니다.</p>",
+          "text": "Generative AI & InteractionLLM·RAG 기반 어시스턴트와 자연어 인터페이스로 사람과 가상환경의 상호작용을 확장합니다.",
+          "image_count": 1,
+          "video_count": 0
+        }
+      ],
+      "source": "https://sites.google.com/view/cwnu-imlab/home"
+    },
+    {
+      "id": "h.31e18fda5c714d5f_13",
+      "heading": "",
+      "columns": [
+        {
+          "html": "<a class=\"button secondary\" href=\"@/research/\">연구 분야 보기</a>",
+          "text": "연구 분야 보기",
+          "image_count": 0,
+          "video_count": 0
+        },
+        {
+          "html": "<a class=\"button secondary\" href=\"@/projects/\">프로젝트 보기</a>",
+          "text": "프로젝트 보기",
+          "image_count": 0,
+          "video_count": 0
+        }
+      ],
+      "source": "https://sites.google.com/view/cwnu-imlab/home"
+    },
+    {
+      "id": "h.31e18fda5c714d5f_18",
+      "heading": "Recent publications",
+      "columns": [
+        {
+          "html": "<h2 id=\"h.a8d0phlg76xi\"><strong>Recent publications</strong></h2><p>2026 ○ Buildings<br><a class=\"inline-link\" href=\"https://www.mdpi.com/2075-5309/16/23/4703\" target=\"_blank\" rel=\"noopener noreferrer\"><u><strong>When Is a Room Error an HVAC Error? A Task-Aware Evaluation Framework for Floor-Plan Room Reconstruction Using Thermal-Zone Proxies and Design Loads</strong></u><u><strong><br></strong></u></a>열 구역과 설계 부하를 활용한 평면도 기반 실내 공간 재구성 평가</p><p>2026 ○ Sensors<br><a class=\"inline-link\" href=\"https://www.mdpi.com/1424-8220/26/22/7249\" target=\"_blank\" rel=\"noopener noreferrer\"><u><strong>Adaptation Scope Moderates the Benefit of Synthetic Vessel Augmentation in Optical Satellite Detection</strong></u><u><br></u></a>위성영상 선박 탐지를 위한 합성 데이터 활용 연구</p>",
+          "text": "Recent publications2026 ○ BuildingsWhen Is a Room Error an HVAC Error? A Task-Aware Evaluation Framework for Floor-Plan Room Reconstruction Using Thermal-Zone Proxies and Design Loads열 구역과 설계 부하를 활용한 평면도 기반 실내 공간 재구성 평가2026 ○ SensorsAdaptation Scope Moderates the Benefit of Synthetic Vessel Augmentation in Optical Satellite Detection위성영상 선박 탐지를 위한 합성 데이터 활용 연구",
+          "image_count": 0,
+          "video_count": 0
+        }
+      ],
+      "source": "https://sites.google.com/view/cwnu-imlab/home"
+    },
+    {
+      "id": "h.4a0b4b3b447a9d7e_16",
+      "heading": "",
+      "columns": [
+        {
+          "html": "<a class=\"button secondary\" href=\"@/publications/journals/\">저널 논문</a>",
+          "text": "저널 논문",
+          "image_count": 0,
+          "video_count": 0
+        },
+        {
+          "html": "<a class=\"button secondary\" href=\"@/publications/conferences/\">컨퍼런스 논문</a>",
+          "text": "컨퍼런스 논문",
+          "image_count": 0,
+          "video_count": 0
+        }
+      ],
+      "source": "https://sites.google.com/view/cwnu-imlab/home"
+    },
+    {
+      "id": "h.757cb182efa127bb_19",
+      "heading": "Contact",
+      "columns": [
+        {
+          "html": "<h2 id=\"h.yzcln498upiq\"><strong>Contact</strong></h2><p>교수 연구실: 국립창원대학교 국제교류원(사림아너스) 203호<br>학생 연구실: 4호관(EON관) 201호·202호</p><br>",
+          "text": "Contact교수 연구실: 국립창원대학교 국제교류원(사림아너스) 203호학생 연구실: 4호관(EON관) 201호·202호",
+          "image_count": 0,
+          "video_count": 0
+        }
+      ],
+      "source": "https://sites.google.com/view/cwnu-imlab/home"
+    },
+    {
+      "id": "h.4a0b4b3b447a9d7e_28",
+      "heading": "",
+      "columns": [
+        {
+          "html": "<a class=\"button secondary\" href=\"@/members/professors/\">교수 소개</a>",
+          "text": "교수 소개",
+          "image_count": 0,
+          "video_count": 0
+        },
+        {
+          "html": "<a class=\"button secondary\" href=\"@/members/\">연구원 소개</a>",
+          "text": "연구원 소개",
+          "image_count": 0,
+          "video_count": 0
+        }
+      ],
+      "source": "https://sites.google.com/view/cwnu-imlab/home"
+    },
+    {
+      "id": "h.757cb182efa127bb_15",
+      "heading": "Recruitment",
+      "columns": [
+        {
+          "html": "<h2 id=\"h.s7jbigwfqwae\"><strong>Recruitment</strong></h2><p>AI와 실감미디어의 접점을 함께 탐구할 학부 연구생·연구인턴, 학석사 연계과정, 석사·박사 및 석박사 통합과정 학생을 모집합니다.</p><p>연구장학금, 등록금, 연구 기자재 지원에 관한 내용은 아래 연락처로 문의바랍니다.</p><p>○ sjyu@changwon.ac.kr / 055-213-3098</p><br>",
+          "text": "RecruitmentAI와 실감미디어의 접점을 함께 탐구할 학부 연구생·연구인턴, 학석사 연계과정, 석사·박사 및 석박사 통합과정 학생을 모집합니다.연구장학금, 등록금, 연구 기자재 지원에 관한 내용은 아래 연락처로 문의바랍니다.○ sjyu@changwon.ac.kr / 055-213-3098",
+          "image_count": 0,
+          "video_count": 0
+        }
+      ],
+      "source": "https://sites.google.com/view/cwnu-imlab/home"
+    },
+    {
+      "id": "h.4a0b4b3b447a9d7e_33",
+      "heading": "",
+      "columns": [
+        {
+          "html": "<a class=\"button secondary\" href=\"https://sharp-diamond-905.notion.site/46b05727dfa345bcbda56fd5667ac02b?pvs=4\" target=\"_blank\" rel=\"noopener noreferrer\">연구실 내규 및 모집 안내</a>",
+          "text": "연구실 내규 및 모집 안내",
+          "image_count": 0,
+          "video_count": 0
+        }
+      ],
+      "source": "https://sites.google.com/view/cwnu-imlab/home"
+    }
+  ],
+  "hero": "assets/images/home/home-001-c02f943cee.png",
+  "logo": "assets/images/logos/logos-007-4dcc928af5.png",
+  "favicon": "assets/images/logos/logos-006-6cfe23d492.png",
+  "overview_image": "assets/images/home/home-002-4691c75657.png"
+}

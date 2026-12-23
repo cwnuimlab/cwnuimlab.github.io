@@ -1,0 +1,246 @@
+{
+  "title": "Research",
+  "source": "https://sites.google.com/view/cwnu-imlab/research",
+  "sections": [
+    {
+      "id": "h.bc60bf872fe36_143",
+      "heading": "",
+      "columns": [
+        {
+          "html": "<h1 id=\"h.p_Z2rrd_kSa3We\">Research</h1>",
+          "text": "Research",
+          "image_count": 0,
+          "video_count": 0
+        }
+      ],
+      "source": "https://sites.google.com/view/cwnu-imlab/research"
+    },
+    {
+      "id": "h.435cfd87446fa56c_4",
+      "heading": "",
+      "columns": [
+        {
+          "html": "<a class=\"inline-link\" href=\"#h.qa0lb0l545z5\">[Research interests]</a><a class=\"inline-link\" href=\"#h.lmgvsvcl4243\">[Research Demos]</a>",
+          "text": "[Research interests][Research Demos]",
+          "image_count": 0,
+          "video_count": 0
+        }
+      ],
+      "source": "https://sites.google.com/view/cwnu-imlab/research"
+    },
+    {
+      "id": "h.7a8da8c7d7083521_3",
+      "heading": "[Research interests]",
+      "columns": [
+        {
+          "html": "<h2 id=\"h.qa0lb0l545z5\"><strong>[Research interests]</strong></h2>",
+          "text": "[Research interests]",
+          "image_count": 0,
+          "video_count": 0
+        }
+      ],
+      "source": "https://sites.google.com/view/cwnu-imlab/research"
+    },
+    {
+      "id": "h.bc60bf872fe36_147",
+      "heading": "",
+      "columns": [
+        {
+          "html": "<p>○ Spatial AI &amp; Computer Vision - Satellite Image Analysis, 3D Environment Reconstruction, Human Motion Recognition, Spatial Understanding</p><p>○ XR &amp; Digital Twins - AR/VR/MR, Digital Twins, Remote Collaboration, Immersive Simulation, Education &amp; Training, Industrial Maintenance</p><p>○ Generative AI &amp; Interaction - LLM &amp; RAG-based Assistants, Natural Language Interfaces, Human–Computer Interaction, Virtual Environment Interaction</p>",
+          "text": "○ Spatial AI & Computer Vision - Satellite Image Analysis, 3D Environment Reconstruction, Human Motion Recognition, Spatial Understanding○ XR & Digital Twins - AR/VR/MR, Digital Twins, Remote Collaboration, Immersive Simulation, Education & Training, Industrial Maintenance○ Generative AI & Interaction - LLM & RAG-based Assistants, Natural Language Interfaces, Human–Computer Interaction, Virtual Environment Interaction",
+          "image_count": 0,
+          "video_count": 0
+        }
+      ],
+      "source": "https://sites.google.com/view/cwnu-imlab/research"
+    },
+    {
+      "id": "h.435cfd87446fa56c_0",
+      "heading": "[Research Demos]",
+      "columns": [
+        {
+          "html": "<h2 id=\"h.lmgvsvcl4243\"><strong>[Research Demos]</strong></h2>",
+          "text": "[Research Demos]",
+          "image_count": 0,
+          "video_count": 0
+        }
+      ],
+      "source": "https://sites.google.com/view/cwnu-imlab/research"
+    },
+    {
+      "id": "h.78a8b4483aecebde_16",
+      "heading": "",
+      "columns": [
+        {
+          "html": "<div class=\"video-box\"><button class=\"video-launch\" data-video=\"xw_-DVNem0Y\" aria-label=\"HMD 착용자와 모션캡처 장비 착용자 협업 시나리오 영상 재생\"><span class=\"play-symbol\">▶</span><span>영상 재생</span></button><a href=\"https://www.youtube.com/watch?v=xw_-DVNem0Y\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube에서 보기</a></div><p>HMD 착용자와 모션캡처 장비 착용자 협업 시나리오</p>",
+          "text": "HMD 착용자와 모션캡처 장비 착용자 협업 시나리오",
+          "image_count": 0,
+          "video_count": 1
+        },
+        {
+          "html": "<div class=\"video-box\"><button class=\"video-launch\" data-video=\"sL1cH66s_oo\" aria-label=\"Roblox Graffiti Art Using VR Devices: Reality and Spatial Presence in Virtual Space 영상 재생\"><span class=\"play-symbol\">▶</span><span>영상 재생</span></button><a href=\"https://www.youtube.com/watch?v=sL1cH66s_oo\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube에서 보기</a></div><p>Roblox Graffiti Art Using VR Devices: Reality and Spatial Presence in Virtual Space</p>",
+          "text": "Roblox Graffiti Art Using VR Devices: Reality and Spatial Presence in Virtual Space",
+          "image_count": 0,
+          "video_count": 1
+        },
+        {
+          "html": "<div class=\"video-box\"><button class=\"video-launch\" data-video=\"uzB9SgUYsYM\" aria-label=\"네트워크 기반 다중 VR 운전훈련 시스템 영상 재생\"><span class=\"play-symbol\">▶</span><span>영상 재생</span></button><a href=\"https://www.youtube.com/watch?v=uzB9SgUYsYM\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube에서 보기</a></div><p>네크워크 기반 다중 VR 운전훈련 시스템 </p>",
+          "text": "네크워크 기반 다중 VR 운전훈련 시스템",
+          "image_count": 0,
+          "video_count": 1
+        }
+      ],
+      "source": "https://sites.google.com/view/cwnu-imlab/research"
+    },
+    {
+      "id": "h.52f4b7ddeb77db6a_51",
+      "heading": "",
+      "columns": [
+        {
+          "html": "<div class=\"video-box\"><button class=\"video-launch\" data-video=\"MeHPK1Wg4Hs\" aria-label=\"3인(모션캡쳐) 원격 접속 데모 영상 재생\"><span class=\"play-symbol\">▶</span><span>영상 재생</span></button><a href=\"https://www.youtube.com/watch?v=MeHPK1Wg4Hs\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube에서 보기</a></div><p>3인(모션캡쳐) 원격 접속 데모</p>",
+          "text": "3인(모션캡쳐) 원격 접속 데모",
+          "image_count": 0,
+          "video_count": 1
+        },
+        {
+          "html": "<div class=\"video-box\"><button class=\"video-launch\" data-video=\"LG2ZqJZdPjc\" aria-label=\"모션캡쳐 기반 원격 협업 VR 데모 (2인 협업) 영상 재생\"><span class=\"play-symbol\">▶</span><span>영상 재생</span></button><a href=\"https://www.youtube.com/watch?v=LG2ZqJZdPjc\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube에서 보기</a></div><p>모션캡쳐 기반 원격협업 VR 데모<br>(2인 협업)</p>",
+          "text": "모션캡쳐 기반 원격협업 VR 데모(2인 협업)",
+          "image_count": 0,
+          "video_count": 1
+        },
+        {
+          "html": "<div class=\"video-box\"><button class=\"video-launch\" data-video=\"BZpEwjBSRew\" aria-label=\"모션캡처 기반 원격협업(2인) 제조 환경 VR 데모 영상 재생\"><span class=\"play-symbol\">▶</span><span>영상 재생</span></button><a href=\"https://www.youtube.com/watch?v=BZpEwjBSRew\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube에서 보기</a></div><p>모션캡쳐 기반 원격협업(2인) 제조환경 VR 데모</p>",
+          "text": "모션캡쳐 기반 원격협업(2인) 제조환경 VR 데모",
+          "image_count": 0,
+          "video_count": 1
+        }
+      ],
+      "source": "https://sites.google.com/view/cwnu-imlab/research"
+    },
+    {
+      "id": "h.7ff8475374d3541b_20",
+      "heading": "",
+      "columns": [
+        {
+          "html": "<div class=\"video-box\"><button class=\"video-launch\" data-video=\"GwY3KrbSTV8\" aria-label=\"다중무인체 가상자율주행 시뮬레이션 맵 가시화 데모 영상 재생\"><span class=\"play-symbol\">▶</span><span>영상 재생</span></button><a href=\"https://www.youtube.com/watch?v=GwY3KrbSTV8\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube에서 보기</a></div><p>다중무인체 가상자율주행 시뮬레이션 맵 가시화 데모 </p>",
+          "text": "다중무인체 가상자율주행 시뮬레이션 맵 가시화 데모",
+          "image_count": 0,
+          "video_count": 1
+        },
+        {
+          "html": "<div class=\"video-box\"><button class=\"video-launch\" data-video=\"xIfn7bV49Dc\" aria-label=\"원격 협업 VR 항공 정비 데모 영상 재생\"><span class=\"play-symbol\">▶</span><span>영상 재생</span></button><a href=\"https://www.youtube.com/watch?v=xIfn7bV49Dc\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube에서 보기</a></div><p>원격 협업 항공 정비 VR 데모</p>",
+          "text": "원격 협업 항공 정비 VR 데모",
+          "image_count": 0,
+          "video_count": 1
+        },
+        {
+          "html": "<div class=\"video-box\"><button class=\"video-launch\" data-video=\"onRa3wAF0HM\" aria-label=\"원격 협업 VR 화재 진압 시뮬레이션 영상 재생\"><span class=\"play-symbol\">▶</span><span>영상 재생</span></button><a href=\"https://www.youtube.com/watch?v=onRa3wAF0HM\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube에서 보기</a></div><p>원격 협업 VR 화재 진압 훈련 데모</p>",
+          "text": "원격 협업 VR 화재 진압 훈련 데모",
+          "image_count": 0,
+          "video_count": 1
+        }
+      ],
+      "source": "https://sites.google.com/view/cwnu-imlab/research"
+    },
+    {
+      "id": "h.b314d11dcc398de_21",
+      "heading": "",
+      "columns": [
+        {
+          "html": "<div class=\"video-box\"><button class=\"video-launch\" data-video=\"D_eBzohQr20\" aria-label=\"Perception Neuron Studio 모션캡쳐 활용 영상 재생\"><span class=\"play-symbol\">▶</span><span>영상 재생</span></button><a href=\"https://www.youtube.com/watch?v=D_eBzohQr20\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube에서 보기</a></div><p>모션캡쳐 장비 셋팅 &amp; 동작인식 기반 캐릭터 제어 데모</p>",
+          "text": "모션캡쳐 장비 셋팅 & 동작인식 기반 캐릭터 제어 데모",
+          "image_count": 0,
+          "video_count": 1
+        },
+        {
+          "html": "<div class=\"video-box\"><button class=\"video-launch\" data-video=\"xTsAWqZzWPk\" aria-label=\"데이터 글러브를 활용한 물체 그립 데모 영상 재생\"><span class=\"play-symbol\">▶</span><span>영상 재생</span></button><a href=\"https://www.youtube.com/watch?v=xTsAWqZzWPk\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube에서 보기</a></div><p>데이터 글러브를 활용한 물체 그립 데모</p>",
+          "text": "데이터 글러브를 활용한 물체 그립 데모",
+          "image_count": 0,
+          "video_count": 1
+        },
+        {
+          "html": "<div class=\"video-box\"><button class=\"video-launch\" data-video=\"QjYB-FYAFVk\" aria-label=\"VR + Motion Capture + Data Glove + 3D Printing + VR Tracker 영상 재생\"><span class=\"play-symbol\">▶</span><span>영상 재생</span></button><a href=\"https://www.youtube.com/watch?v=QjYB-FYAFVk\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube에서 보기</a></div><p>VR + Motion Capture + Data Glove + 3D Printing + VR Tracker 데모</p>",
+          "text": "VR + Motion Capture + Data Glove + 3D Printing + VR Tracker 데모",
+          "image_count": 0,
+          "video_count": 1
+        }
+      ],
+      "source": "https://sites.google.com/view/cwnu-imlab/research"
+    },
+    {
+      "id": "h.6c821ff6e43d6e3d_25",
+      "heading": "",
+      "columns": [
+        {
+          "html": "<div class=\"video-box\"><button class=\"video-launch\" data-video=\"Kx7ypriYvTY\" aria-label=\"모바일 AR 원격 페인팅 콘텐츠 - 애플리케이션 적용 영상 재생\"><span class=\"play-symbol\">▶</span><span>영상 재생</span></button><a href=\"https://www.youtube.com/watch?v=Kx7ypriYvTY\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube에서 보기</a></div><p>모바일 AR 원격 페인팅 콘텐츠 데모</p>",
+          "text": "모바일 AR 원격 페인팅 콘텐츠 데모",
+          "image_count": 0,
+          "video_count": 1
+        },
+        {
+          "html": "<div class=\"video-box\"><button class=\"video-launch\" data-video=\"bvdxobLTDmw\" aria-label=\"MS Hololens2 데모 영상 재생\"><span class=\"play-symbol\">▶</span><span>영상 재생</span></button><a href=\"https://www.youtube.com/watch?v=bvdxobLTDmw\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube에서 보기</a></div><p>MS Hololens2 데모</p>",
+          "text": "MS Hololens2 데모",
+          "image_count": 0,
+          "video_count": 1
+        },
+        {
+          "html": "<div class=\"video-box\"><button class=\"video-launch\" data-video=\"js0hws62xUY\" aria-label=\"Virtual Reality for Multi-User Training System 데모 영상 재생\"><span class=\"play-symbol\">▶</span><span>영상 재생</span></button><a href=\"https://www.youtube.com/watch?v=js0hws62xUY\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube에서 보기</a></div><p>Virtual Reality for Multi-User Training System 데모</p>",
+          "text": "Virtual Reality for Multi-User Training System 데모",
+          "image_count": 0,
+          "video_count": 1
+        }
+      ],
+      "source": "https://sites.google.com/view/cwnu-imlab/research"
+    },
+    {
+      "id": "h.6c821ff6e43d6e3d_95",
+      "heading": "",
+      "columns": [
+        {
+          "html": "<div class=\"video-box\"><button class=\"video-launch\" data-video=\"GfCGcINwv-M\" aria-label=\"Immersive 3D Interface for 3D TV 영상 재생\"><span class=\"play-symbol\">▶</span><span>영상 재생</span></button><a href=\"https://www.youtube.com/watch?v=GfCGcINwv-M\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube에서 보기</a></div><p>Immersive 3D Interface for 3D TV</p>",
+          "text": "Immersive 3D Interface for 3D TV",
+          "image_count": 0,
+          "video_count": 1
+        },
+        {
+          "html": "<div class=\"video-box\"><button class=\"video-launch\" data-video=\"GnLZ7YN0Uy0\" aria-label=\"[VR] 항공기 정비 교육 콘텐츠 데모 동영상 영상 재생\"><span class=\"play-symbol\">▶</span><span>영상 재생</span></button><a href=\"https://www.youtube.com/watch?v=GnLZ7YN0Uy0\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube에서 보기</a></div><p>VR 항공 정비 훈련 시스템 </p>",
+          "text": "VR 항공 정비 훈련 시스템",
+          "image_count": 0,
+          "video_count": 1
+        },
+        {
+          "html": "<div class=\"video-box\"><button class=\"video-launch\" data-video=\"dWjdbbQ_G0g\" aria-label=\"AR 항공기 정비훈련 데모 영상 영상 재생\"><span class=\"play-symbol\">▶</span><span>영상 재생</span></button><a href=\"https://www.youtube.com/watch?v=dWjdbbQ_G0g\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube에서 보기</a></div><p>AR 항공 정비 훈련 시스템</p>",
+          "text": "AR 항공 정비 훈련 시스템",
+          "image_count": 0,
+          "video_count": 1
+        }
+      ],
+      "source": "https://sites.google.com/view/cwnu-imlab/research"
+    },
+    {
+      "id": "h.6c821ff6e43d6e3d_116",
+      "heading": "",
+      "columns": [
+        {
+          "html": "<div class=\"video-box\"><button class=\"video-launch\" data-video=\"ikWieWYw-mY\" aria-label=\"Personalized Insole for 3D Printing 영상 재생\"><span class=\"play-symbol\">▶</span><span>영상 재생</span></button><a href=\"https://www.youtube.com/watch?v=ikWieWYw-mY\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube에서 보기</a></div><p>Personalized Insole for 3D Printing</p>",
+          "text": "Personalized Insole for 3D Printing",
+          "image_count": 0,
+          "video_count": 1
+        },
+        {
+          "html": "<div class=\"video-box\"><button class=\"video-launch\" data-video=\"EsSStHVpP5s\" aria-label=\"Virtual 3D Face Deformation 영상 재생\"><span class=\"play-symbol\">▶</span><span>영상 재생</span></button><a href=\"https://www.youtube.com/watch?v=EsSStHVpP5s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube에서 보기</a></div><p>Virtual 3D Face Deformation</p>",
+          "text": "Virtual 3D Face Deformation",
+          "image_count": 0,
+          "video_count": 1
+        },
+        {
+          "html": "<div class=\"video-box\"><button class=\"video-launch\" data-video=\"Q6AXYdRbX0s\" aria-label=\"Multi Hands Tracking in Depth 영상 재생\"><span class=\"play-symbol\">▶</span><span>영상 재생</span></button><a href=\"https://www.youtube.com/watch?v=Q6AXYdRbX0s\" target=\"_blank\" rel=\"noopener noreferrer\">YouTube에서 보기</a></div><p>Multi Hands Tracking in Depth</p>",
+          "text": "Multi Hands Tracking in Depth",
+          "image_count": 0,
+          "video_count": 1
+        }
+      ],
+      "source": "https://sites.google.com/view/cwnu-imlab/research"
+    }
+  ]
+}

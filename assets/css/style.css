@@ -129,9 +129,3 @@ body[data-active-page="home"] .site-header .nav-dropdown a:focus-visible{backgro
   .footer-brand .footer-university-logo{width:170px}
 }
 @media(prefers-reduced-motion:reduce){.site-header,.carousel-button{transition:none}}
-
-/* Chronological gallery: a year owns its own row instead of mixing dates visually. */
-.gallery-year{margin:0 0 34px}
-.gallery-year:last-child{margin-bottom:0}
-.gallery-year+.gallery-year{border-top:1px solid var(--border);padding-top:25px}
-.gallery-year-heading{color:var(--blue-dark);font-size:1.26rem;font-variant-numeric:tabular-nums;font-weight:740;margin:0 0 13px;letter-spacing:-.015em}

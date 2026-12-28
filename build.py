@@ -14,7 +14,7 @@ ROUTES={
  'members':('Members','교수 및 연구실 구성원',[('professor','Professor'),('current','Current Members'),('alumni','Alumni'),('undergraduate','Undergraduate')]),
  'research':('Research','핵심 연구 분야와 연구 데모',[('interests','Research Interests'),('demos','Research Demos')]),
  'projects':('Projects','연구개발 및 비연구개발 과제',[('rd','R&D Projects'),('non-rd','Non-R&D Projects')]),
- 'publications':('Publications','논문, 학술대회, 저서 및 특허',[('journals','Journals'),('conferences','Conferences'),('books','Books'),('patents','Patents')]),
+ 'publications':('Publications','논문, 학술대회, 저서 및 지식재산권',[('journals','Journals'),('conferences','Conferences'),('books','Books'),('patents','Intellectual Property')]),
  'gallery':('Gallery','연구실 활동, 보유 기자재 및 수상',[('activities','Activities'),('equipment','Equipment'),('awards','Awards')]),
  'lectures':('Lectures','강의 및 교육 활동',[('present','Present'),('previous','Previous')]),
  'contact':('Contact','연구실 위치, 연락처 및 연구생 모집',[('location','Contact & Location'),('recruitment','Recruitment')])
@@ -224,8 +224,8 @@ def publist(group):
   body+='</div>'
  return body
 ys=sorted({v['year'] for vs in publications.values() for v in vs if v['year']},reverse=True)
-filter_html='<div class="pub-toolbar"><label class="search-field"><span>논문·저자 검색</span><input id="pub-search" type="search" placeholder="제목, 저자, 저널, DOI 검색"></label><label>연도<select id="pub-year"><option value="">전체 연도</option>'+''.join(f'<option value="{y}">{y}</option>' for y in ys)+'</select></label><span id="pub-count" aria-live="polite"></span></div><p class="no-results" hidden>검색 결과가 없습니다.</p>'
-pub_groups=[('journals','Journals',['International Journals','Domestic Journals']),('conferences','Conferences',['International Conferences','International Conference Proceedings','Domestic Conferences']),('books','Books',['Books']),('patents','Patents',['International Patents','Domestic Patents'])]
+filter_html='<div class="pub-toolbar"><label class="search-field"><span>연구실적 검색</span><input id="pub-search" type="search" placeholder="제목, 저자, 등록번호, DOI 검색"></label><label>연도<select id="pub-year"><option value="">전체 연도</option>'+''.join(f'<option value="{y}">{y}</option>' for y in ys)+'</select></label><span id="pub-count" aria-live="polite"></span></div><p class="no-results" hidden>검색 결과가 없습니다.</p>'
+pub_groups=[('journals','Journals',['International Journals','Domestic Journals']),('conferences','Conferences',['International Conferences','International Conference Proceedings','Domestic Conferences']),('books','Books',['Books']),('patents','Intellectual Property',['International Patents','Domestic Patents','Software Copyrights'])]
 pub_page=page('publications',filter_html+''.join(block('publications',k,t,publist(names),class_='publication-section') for k,t,names in pub_groups))
 # Gallery: one captioned card per original image, not inherited row groupings.
 def gallery_grid(ss):
@@ -242,13 +242,10 @@ def award_sort_key(c):
  number=int(award[2] or 0) if award else 0
  # Group the same event even if one certificate carries day precision and another does not.
  return (-year,-month,-day,event,rank,number,caption)
-def year_gallery(cols,date_field):
- # Explicit year boundaries prevent one year's images from spilling into the next year's row.
- groups=defaultdict(list)
- for c in cols:groups[gallery_date_key(c,date_field)[0]].append(c)
- return ''.join(f'<section class="gallery-year"><h3 class="gallery-year-heading">{year if year else "연도 미표기"}</h3><div class="photo-grid">{"".join(figure(c) for c in items)}</div></section>' for year,items in sorted(groups.items(),reverse=True))
+def sorted_gallery_grid(cols):
+ return '<div class="photo-grid">'+''.join(figure(c) for c in cols)+'</div>'
 award_cols=sorted((c for s in gallery_section('[연구실 수상 내용]') for c in s['columns'] if c['image_count']),key=award_sort_key)
-gallery_page=page('gallery',block('gallery','activities','Activities',year_gallery(activity_cols,'activity_sort_date'))+block('gallery','equipment','Equipment',gallery_grid(gallery_section('[연구실 보유 기자재]')))+block('gallery','awards','Awards',year_gallery(award_cols,'award_sort_date')))
+gallery_page=page('gallery',block('gallery','activities','Activities',sorted_gallery_grid(activity_cols))+block('gallery','equipment','Equipment',gallery_grid(gallery_section('[연구실 보유 기자재]')))+block('gallery','awards','Awards',sorted_gallery_grid(award_cols)))
 # Lectures: keep full source semester and course lines; group into clean timeline rows.
 def lecture_list(s):
  html_=col_html(s);ps=re.findall(r'<p[^>]*>(.*?)</p>',html_,re.S)

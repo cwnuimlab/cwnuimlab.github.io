@@ -24,3 +24,8 @@ python -m http.server 8000
 - `assets/images/logos/`에는 제공받은 투명 배경 로고 9종의 원본을 보관합니다. 홈 헤더와 푸터는 흰색 로고, 세부 페이지는 청색 로고를 사용합니다.
 - Gallery의 Activities 및 Awards는 각각 하나의 연속 그리드에서 행사 날짜 기준 최신순으로 정렬합니다. Awards의 `award_sort_date`는 확인 가능한 날짜로 기록하고 동일 행사 안에서는 수상 등급 및 번호 순서로 표시합니다. 날짜가 확인되지 않은 수상 기록은 해당 연도의 날짜 확인 기록 뒤에 배치합니다. 기자재는 연도별 자료가 아니므로 기존 순서를 유지합니다.
 - Publications의 Patents에는 International Patents, Domestic Patents, Software Copyrights가 포함됩니다. `/publications/patents` 주소 및 기존 해시 주소를 지원합니다. 저작권 기록은 등록증·프로그램등록부에 기재된 명칭을 그대로 사용합니다. C-2026-057310은 확인된 전체 등록 명칭으로 표기합니다.
+
+### Research 및 로고 관리
+- `data/research-fields.json`: 3개 연구 분야의 개요, 12개 세부 연구, 기술 흐름도 및 관련 자료 선택자. 논문·과제·데모는 기존 각 데이터에서 빌드 시 해석하고 원문 서지정보 및 실제 레코드 링크를 생성한다. 연결할 실적이 중복되거나 누락된 경우 빌드에서 오류를 표시한다.
+- Research 각 분야는 `/research/spatial-ai`, `/research/xr-digital-twins`, `/research/generative-ai`로 접근할 수 있으며 이전 `/research/interests` 및 기존 해시 링크도 유지된다.
+- `assets/images/logos/imlab-symbol.png`: 제공된 원본 연구실 로고에서 컬러 심볼만 크롭한 투명 PNG. 헤더와 푸터의 연구실명은 실제 선택 가능한 HTML 텍스트로 표시한다. 원래 한·영 로고 파일은 보존한다.

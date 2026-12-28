@@ -9,10 +9,11 @@ def esc(value):return html.escape(str(value),quote=True)
 def plain(value):return html.unescape(re.sub(r'<[^>]+>','',value)).strip()
 lab=read('lab'); members=read('members'); research=read('research'); projects=read('projects'); publications=read('publications')['categories']; gallery=read('gallery')['sections']; lectures=read('lectures')['sections']; recruitment=read('recruitment')
 hs=lab['sections']
+research_content=read('research-fields')
 ROUTES={
  'home':('Home','',[]),
  'members':('Members','교수 및 연구실 구성원',[('professor','Professor'),('current','Current Members'),('alumni','Alumni'),('undergraduate','Undergraduate')]),
- 'research':('Research','핵심 연구 분야와 연구 데모',[('interests','Research Interests'),('demos','Research Demos')]),
+ 'research':('Research','핵심 연구 분야와 연구 데모',[('interests','Research Interests'),('spatial-ai','Spatial AI & Computer Vision'),('xr-digital-twins','XR & Digital Twins'),('generative-ai','Generative AI & Interaction'),('demos','Research Demos')]),
  'projects':('Projects','연구개발 및 비연구개발 과제',[('rd','R&D Projects'),('non-rd','Non-R&D Projects')]),
  'publications':('Publications','논문, 학술대회, 저서 및 지식재산권',[('journals','Journals'),('conferences','Conferences'),('books','Books'),('patents','Patents')]),
  'gallery':('Gallery','연구실 활동, 보유 기자재 및 수상',[('activities','Activities'),('equipment','Equipment'),('awards','Awards')]),
@@ -36,7 +37,7 @@ def block(route,key,title,body,desc='',class_=''):
  return f'<section class="content-section {class_}" id="{route}-{key}" data-section="{key}">{heading(title,desc)}{body}</section>'
 def page(route,blocks):
  name,subtitle,tabs=ROUTES[route]
- nav=''.join(f'<a href="{url(route,k)}" data-subnav="{k}">{esc(label)}</a>' for k,label in tabs)
+ nav=''.join(f'<a href="{url(route,k)}" data-subnav="{k}">{esc(label)}</a>' for k,label in tabs if route!="research" or k!="interests")
  return f'''<section class="page-panel" data-page="{route}" id="page-{route}" aria-label="{esc(name)}" hidden>
  <header class="page-head"><div class="wrap"><h1>{esc(name)}</h1><p>{esc(subtitle)}</p></div></header>
  <div class="section-navigation"><nav class="wrap section-nav" aria-label="{esc(name)} sections">{nav}</nav></div>
@@ -44,14 +45,16 @@ def page(route,blocks):
 def navbar():
  items=[]
  for route,(name,_,subs) in ROUTES.items():
-  submenu=''.join(f'<a href="{url(route,key)}">{esc(label)}</a>' for key,label in subs)
+  submenu=''.join(f'<a href="{url(route,key)}">{esc(label)}</a>' for key,label in subs if route!="research" or key!="interests")
   items.append(f'<div class="nav-item"><a class="nav-link" href="#{route}" data-main-nav="{route}">{name}</a>'+ (f'<button class="nav-expand" aria-label="{name} 하위 메뉴" aria-expanded="false">⌄</button><div class="nav-dropdown">{submenu}</div>' if submenu else '')+'</div>')
  return ''.join(items)
 def logo(name,alt,cls=''):
  return f'<img class="{cls}" src="./assets/images/logos/{name}" alt="{esc(alt)}">'
+def lab_brand():
+ return logo('imlab-symbol.png','','lab-symbol')+'<span class="lab-brand-text"><strong>지능형 실감미디어 연구실</strong><small lang="en">Intelligent &amp; Immersive Media Lab.</small></span>'
 def footer():
  n=''.join(f'<a href="#{k}">{v[0]}</a>' for k,v in ROUTES.items())
- return f'''<footer class="site-footer"><div class="wrap footer-grid"><div><div class="footer-brand">{logo('imlab-short-white.webp','지능형 실감미디어 연구실','footer-lab-logo')}{logo('university-kor-white.webp','국립창원대학교','footer-university-logo')}</div><p>경상남도 창원시 의창구 창원대학로 20, 4호관(EON관) 201, 202호 · <a href="tel:+82552133098">055-213-3098</a> · <a href="mailto:sjyu@changwon.ac.kr">sjyu@changwon.ac.kr</a></p></div><nav class="footer-nav" aria-label="Footer navigation">{n}</nav></div><div class="wrap copyright">© 2020 Intelligent &amp; Immersive Media Lab, Changwon National University.</div></footer>'''
+ return f'''<footer class="site-footer"><div class="wrap footer-grid"><div><div class="footer-brand"><a class="footer-lab-brand" href="#home" aria-label="지능형 실감미디어 연구실 홈페이지">{lab_brand()}</a>{logo('university-kor-white.webp','국립창원대학교','footer-university-logo')}</div><p>경상남도 창원시 의창구 창원대학로 20, 4호관(EON관) 201, 202호 · <a href="tel:+82552133098">055-213-3098</a> · <a href="mailto:sjyu@changwon.ac.kr">sjyu@changwon.ac.kr</a></p></div><nav class="footer-nav" aria-label="Footer navigation">{n}</nav></div><div class="wrap copyright">© 2020 Intelligent &amp; Immersive Media Lab, Changwon National University.</div></footer>'''
 def media(src,caption,kind='photo'):
  return f'<button class="image-open {kind}" type="button" data-image="{esc(src)}" data-caption="{esc(caption)}" aria-label="{esc(caption or "이미지")} 확대"><img src="{esc(src)}" alt="{esc(caption)}" loading="lazy" decoding="async"></button>'
 def photo_info(c):
@@ -116,7 +119,7 @@ activity_cols=sorted((c for s in gallery_section('[연구실 주요 활동]') fo
 home_activity_cards=''.join(figure(c) for c in activity_cols)
 carousel=f'''<div class="activity-carousel" aria-label="연구실 활동 슬라이드"><div class="carousel-track" id="home-activity-track" tabindex="0" aria-label="연구실 활동 사진">{home_activity_cards}</div><div class="carousel-controls"><button class="carousel-button" type="button" data-carousel-prev aria-controls="home-activity-track" aria-label="이전 활동">←</button><button class="carousel-button carousel-toggle" type="button" data-carousel-toggle aria-controls="home-activity-track" aria-label="자동 스크롤 일시 정지" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button><button class="carousel-button" type="button" data-carousel-next aria-controls="home-activity-track" aria-label="다음 활동">→</button></div></div>'''
 topic_buttons=''.join(f'<button class="topic-tab" role="tab" id="topic-tab-{i}" aria-controls="topic-panel-{i}" aria-selected="{str(i==0).lower()}" tabindex="{0 if i==0 else -1}" data-topic="{i}"><span>{esc(t[0])}</span><span class="topic-arrow" aria-hidden="true">→</span></button>' for i,t in enumerate(topics))
-topic_panels=''.join(f'<div class="topic-panel" id="topic-panel-{i}" role="tabpanel" aria-labelledby="topic-tab-{i}" {"" if i==0 else "hidden"}><img src="{esc(t[2])}" alt="{esc(t[0])}" loading="lazy" decoding="async"><div class="topic-copy"><h3>{esc(t[0])}</h3><p>{esc(t[1])}</p>{link("연구 상세 보기","research/interests","text-link")}</div></div>' for i,t in enumerate(topics))
+topic_panels=''.join(f'<div class="topic-panel" id="topic-panel-{i}" role="tabpanel" aria-labelledby="topic-tab-{i}" {"" if i==0 else "hidden"}><img src="{esc(t[2])}" alt="{esc(t[0])}" loading="lazy" decoding="async"><div class="topic-copy"><h3>{esc(t[0])}</h3><p>{esc(t[1])}</p>{link("연구 상세 보기","research/"+research_content["fields"][i]["id"],"text-link")}</div></div>' for i,t in enumerate(topics))
 hero_desc='인공지능과 컴퓨터비전을 기반으로 현실 공간을 인지·이해하고, XR과 디지털 트윈을 통해 현실과 가상 세계를 융합하는 기술을 연구합니다.'
 home=f'''<section class="page-panel home-panel" data-page="home" id="page-home" aria-label="Home">
  <section class="hero" style="--hero:url('/{lab['hero']}')"><div class="wrap hero-inner"><div class="hero-content"><p class="hero-kicker">CHANGWON NATIONAL UNIVERSITY</p><h1>지능형<br>실감미디어 연구실</h1><p class="hero-en">Intelligent &amp; Immersive Media Lab.</p><p class="hero-description">{hero_desc}</p><div class="actions">{link('연구 분야 보기','research','button primary')}{link('연구실 지원 문의','contact/recruitment','button glass')}</div></div></div></section>
@@ -162,7 +165,7 @@ for title,a,b in [('박사과정 (Ph.D Course)',5,8),("석박사과정 (Combined
  cards=student_grid(a,b)
  current+=f'<div class="member-group"><h3>{esc(title)}</h3>{cards if cards!="<div class=\"member-grid\"></div>" else "<p class=\"empty-note\">공개된 구성원 정보 없음</p>"}</div>'
 # Media cards preserve the captions and actual YouTube identifiers.
-def videos(sections, separate_text=False):
+def videos(sections, separate_text=False, research_demo=False):
  cards=[];text_items=[]
  for s in sections:
   for c in s['columns']:
@@ -179,7 +182,8 @@ def videos(sections, separate_text=False):
      if pending:
       thumb=f'./assets/images/video-thumbs/{pending}.jpg'
       if not (ROOT/thumb.removeprefix('./')).exists():thumb=f'https://i.ytimg.com/vi/{pending}/mqdefault.jpg'
-      cards.append(f'<article class="video-card"><button class="video-trigger" data-video="{pending}" type="button" aria-label="{esc(cap)} 영상 재생"><img src="{thumb}" alt="{esc(cap)}" loading="lazy" decoding="async" width="320" height="180"><span class="play-button" aria-hidden="true">▶</span></button><div class="video-caption"><p>{esc(cap)}</p><a class="video-external" href="https://www.youtube.com/watch?v={pending}" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></article>')
+      vid_id=f' id="demo-{pending}"' if research_demo else ''
+      cards.append(f'<article class="video-card"{vid_id}><button class="video-trigger" data-video="{pending}" type="button" aria-label="{esc(cap)} 영상 재생"><img src="{thumb}" alt="{esc(cap)}" loading="lazy" decoding="async" width="320" height="180"><span class="play-button" aria-hidden="true">▶</span></button><div class="video-caption"><p>{esc(cap)}</p><a class="video-external" href="https://www.youtube.com/watch?v={pending}" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></article>')
       pending=None
      else:
       if separate_text:text_items.append(f'<li>{esc(cap.lstrip("○ "))}</li>')
@@ -188,13 +192,95 @@ def videos(sections, separate_text=False):
  if text_items:result+='<ul class="undergraduate-text-list">'+''.join(text_items)+'</ul>'
  return result
 member_page=page('members',block('members','professor','Professor',professor)+block('members','current','Current Members',current)+block('members','alumni','Alumni',student_grid(15,24))+block('members','undergraduate','Undergraduate',videos(people[25:31],separate_text=True)))
-# Research interests: use original descriptions and detailed terms together.
-details=[plain(v) for v in re.findall(r'<p[^>]*>(.*?)</p>',col_html(research['sections'][3]),re.S)]
-research_cards=''
-for i,(name,description,src) in enumerate(topics):
- details_html=f'<p class="topic-detail">{esc(details[i])}</p>' if i<len(details) else ''
- research_cards+=f'<article class="research-card"><div class="research-visual">{media(src,name)}</div><div class="research-copy"><h3>{esc(name)}</h3><p>{esc(description)}</p>{details_html}</div></article>'
-research_page=page('research',block('research','interests','Research Interests','<div class="research-grid">'+research_cards+'</div>')+block('research','demos','Research Demos',videos(research['sections'][5:])))
+# Research content is authored once; references are resolved from the existing
+# Publications, Projects and Research Demos source records during the build.
+def stable_id(prefix,text):
+ return prefix+'-'+hashlib.sha256(text.encode('utf-8')).hexdigest()[:14]
+def publication_id(group,record):
+ return stable_id('publication',group+'|'+(record.get('doi_or_url') or re.sub(r'^\[\d+\]\s*','',record['citation'])))
+def project_id(raw):
+ return stable_id('project',plain(raw))
+def publication_route(group):
+ if group in ('International Journals','Domestic Journals'):return 'journals'
+ if 'Conference' in group:return 'conferences'
+ if group=='Books':return 'books'
+ return 'patents'
+pub_records=[(group,record) for group,records in publications.items() for record in records]
+project_records=[]
+for group,c in zip(('rd','non-rd'),projects['sections'][2]['columns']):
+ for row in re.findall(r'<p[^>]*>(.*?)</p>',clean(c['html']),re.S):
+  project_records.append((group,row))
+demo_records={}
+for section in research['sections'][5:]:
+ for c in section['columns']:
+  for vid,body in re.findall(r'data-video="([\w-]{11})".*?</div>\s*<p[^>]*>(.*?)</p>',c['html'],re.S):
+   demo_records[vid]=plain(body)
+
+def resolve_research_ref(ref):
+ needle=ref['match']
+ if ref['type']=='pub':
+  results=[(group,record) for group,record in pub_records if needle in record['citation'] and ('category' not in ref or group==ref['category'])]
+  if len(results)!=1:raise ValueError(f'Publication reference {needle!r}: {len(results)} matches')
+  group,record=results[0]
+  citation=re.sub(r'^\[\d+\]\s*','',record['citation']).strip()
+  # Full source citation is maintained, with a separate actual DOI/source link.
+  citation=re.split(r'\s+https?://',citation,maxsplit=1)[0]
+  path='/publications/'+publication_route(group)+'#'+publication_id(group,record)
+  doi=record.get('doi_or_url','')
+  external=f' <a class="research-ref-doi" href="{esc(doi)}" target="_blank" rel="noopener noreferrer">{esc(doi.replace("https://doi.org/","DOI: "))} ↗</a>' if doi else ''
+  return f'<li><span class="research-ref-type">{esc(group)}</span><a class="research-ref-title" href="{esc(path)}">{esc(citation)}</a>{external}</li>'
+ if ref['type']=='project':
+  results=[(group,row) for group,row in project_records if needle in plain(row)]
+  if len(results)!=1:raise ValueError(f'Project reference {needle!r}: {len(results)} matches')
+  group,row=results[0];path='/projects/'+group+'#'+project_id(row)
+  return f'<li><span class="research-ref-type">R&amp;D Projects</span><a class="research-ref-title" href="{esc(path)}">{esc(plain(row).lstrip("○ "))}</a></li>'
+ if ref['type']=='demo':
+  if needle not in demo_records:raise ValueError(f'Unknown demo {needle!r}')
+  return f'<li><span class="research-ref-type">Research Demos</span><a class="research-ref-title" href="/research/demos#demo-{esc(needle)}">{esc(demo_records[needle])} <span aria-hidden="true">▶</span></a></li>'
+ raise ValueError(ref)
+
+def research_topic(field,t):
+ refs=''.join(resolve_research_ref(r) for r in t['references'])
+ return f'''<article class="research-subtopic research-reveal" id="research-topic-{esc(t['id'])}" data-research-topic="{esc(t['id'])}" tabindex="-1">
+ <h4>{esc(t['title'])}</h4><p class="research-topic-ko">{esc(t['korean'])}</p>
+ <p class="research-topic-description">{esc(t['description'])}</p>
+ <div class="research-topic-focus"><span>주요 연구 내용</span><p>{esc(t['focus'])}</p></div>
+ <details class="research-evidence"><summary>대표 연구실적 및 관련 자료 <span>{len(t['references'])}건</span></summary><ul>{refs}</ul></details>
+ </article>'''
+
+def research_flow(field):
+ flow=field['flow'];fid=field['id'];topic_map={t['id']:t for t in field['topics']}
+ # Each technical path has its own row; auxiliary support/feedback is separate.
+ rows=[];first=flow['lanes'][0];first_node=first['nodes'][0]
+ for i,lane in enumerate(flow['lanes']):
+  topic=lane['topic'];nodes=[]
+  for j,(title,desc) in enumerate(lane['nodes']):
+   selected=i==0 and j==0
+   nodes.append(f'<button type="button" class="research-flow-node" data-flow-node data-flow-topic="{esc(topic)}" data-flow-title="{esc(title)}" data-flow-detail="{esc(desc)}" aria-pressed="{str(selected).lower()}" aria-controls="{esc(fid)}-flow-detail"><span>{esc(title)}</span></button>')
+  rows.append(f'<div class="research-flow-row{" is-path-active" if i==0 else ""}" data-flow-path="{esc(topic)}">'+ '<span class="research-flow-edge" aria-hidden="true"></span>'.join(nodes)+'</div>')
+ headers=''.join(f'<span>{esc(c)}</span>' for c in flow['columns'])
+ fb=flow['feedback']
+ return f'''<div class="research-framework research-reveal" data-research-flow>
+  <div class="framework-head"><h4>기술 흐름도</h4><span>단계를 선택하여 자세히 보기</span></div>
+  <div class="research-flow-columns" aria-hidden="true">{headers}</div>
+  <div class="research-flow-network">{''.join(rows)}</div>
+  <div class="research-flow-feedback" data-flow-path="{esc(fb['topic'])}">
+   <span class="feedback-label">{esc(fb['label'])}</span><button type="button" class="research-flow-node feedback-node" data-flow-node data-flow-topic="{esc(fb['topic'])}" data-flow-title="{esc(fb['title'])}" data-flow-detail="{esc(fb['desc'])}" aria-pressed="false" aria-controls="{esc(fid)}-flow-detail"><span>{esc(fb['title'])}</span></button></div>
+  <div id="{esc(fid)}-flow-detail" class="research-flow-detail">
+   <div aria-live="polite"><strong data-flow-detail-title>{esc(first_node[0])}</strong><p data-flow-detail-copy>{esc(first_node[1])}</p></div>
+   <a class="research-flow-detail-link" data-flow-detail-link href="/research/{esc(fid)}#research-topic-{esc(first['topic'])}">세부 연구 보기 <span aria-hidden="true">↓</span></a>
+  </div>
+ </div>'''
+
+research_body=block('research','interests','Research Interests',f'<p class="research-intro">{esc(research_content["overview"])}</p>',class_='research-intro-section')
+for i,field in enumerate(research_content['fields']):
+ fid=field['id'];name=field['title'];src=topics[i][2]
+ field_html=f'''<div class="research-feature">
+ <div class="research-overview research-reveal"><p>{esc(field['overview'])}</p><div class="research-feature-image">{media(src,name)}</div></div>
+ {research_flow(field)}
+ </div><div class="research-subtopics">{''.join(research_topic(field,t) for t in field['topics'])}</div>'''
+ research_body+=block('research',fid,name,field_html,class_='research-field rf-'+fid)
+research_page=page('research',research_body+block('research','demos','Research Demos',videos(research['sections'][5:],research_demo=True)))
 # Projects are categorized by the original R&D / Non-R&D classification, with consistent date columns.
 def project_list(c):
  rows=re.findall(r'<p[^>]*>(.*?)</p>',clean(c['html']),re.S)
@@ -202,8 +288,8 @@ def project_list(c):
  for row in rows:
   m=re.match(r'\s*○\s*((?:19|20)\d{2}(?:\.?\s*[-–~]\s*(?:19|20)\d{2})?\.?)\s*',row)
   if m:
-   h+=f'<article class="project-row"><span class="period">{esc(m[1])}</span><p>{row[m.end():]}</p></article>'
-  else:h+='<article class="project-row"><span></span><p>'+row+'</p></article>'
+   h+=f'<article class="project-row" id="{esc(project_id(row))}"><span class="period">{esc(m[1])}</span><p>{row[m.end():]}</p></article>'
+  else:h+=f'<article class="project-row" id="{esc(project_id(row))}"><span></span><p>'+row+'</p></article>'
  return '<div class="project-list">'+h+'</div>'
 pc=projects['sections'][2]['columns']
 project_page=page('projects',block('projects','rd','R&D Projects',project_list(pc[0]))+block('projects','non-rd','Non-R&D Projects',project_list(pc[1])))
@@ -223,7 +309,7 @@ def publist(group):
     m=re.match(r'<p[^>]*>\s*(\[\d+\])\s*(.*?)</p>\s*$',raw,re.S)
     number=m[1] if m else '';citation=m[2] if m else raw
     series=f'<span class="publication-series">{esc(v["publication_series"])}</span>' if v.get("publication_series") else ''
-    body+=f'<article class="pub-item" data-year="{esc(v["year"])}"><span class="citation-number">{esc(number)}</span><div>{citation}{series}</div></article>'
+    body+=f'<article class="pub-item" id="{esc(publication_id(name,v))}" data-year="{esc(v["year"])}"><span class="citation-number">{esc(number)}</span><div>{citation}{series}</div></article>'
    body+='</div></div>'
   body+='</div>'
  return body
@@ -290,7 +376,7 @@ contact_page=page('contact',block('contact','location','Contact & Location',cont
 all_pages=home+member_page+research_page+project_page+pub_page+gallery_page+lecture_page+contact_page
 css_version=hashlib.sha256((ROOT/'assets/css/style.css').read_bytes()).hexdigest()[:10]
 js_version=hashlib.sha256((ROOT/'assets/js/main.js').read_bytes()).hexdigest()[:10]
-header=f'''<header class="site-header"><div class="wrap header-inner"><a href="#home" class="brand" aria-label="IMLab 홈페이지">{logo('imlab-long-dark.webp','','brand-logo-dark')}{logo('imlab-long-white.webp','','brand-logo-light')}</a><button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button><nav class="main-nav" aria-label="주 메뉴">{navbar()}</nav></div></header>'''
+header=f'''<header class="site-header"><div class="wrap header-inner"><a href="#home" class="brand" aria-label="지능형 실감미디어 연구실 홈페이지">{lab_brand()}</a><button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button><nav class="main-nav" aria-label="주 메뉴">{navbar()}</nav></div></header>'''
 document=f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IMLab | 지능형 실감미디어 연구실 · 국립창원대학교</title><meta name="description" content="국립창원대학교 지능형 실감미디어 연구실 | Spatial AI, Computer Vision, XR, Digital Twins, Generative AI"><meta property="og:title" content="IMLab | 지능형 실감미디어 연구실"><meta property="og:image" content="https://cwnuimlab.github.io/{lab['hero']}"><meta property="og:url" content="https://cwnuimlab.github.io/"><link rel="canonical" href="https://cwnuimlab.github.io/"><link rel="icon" href="./favicon.ico"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css"><link rel="stylesheet" href="./assets/css/style.css?v={css_version}"><script defer src="./assets/js/main.js?v={js_version}"></script></head><body data-active-page="home"><a class="skip" href="#main">본문 바로가기</a>{header}<main id="main">{all_pages}</main>{footer()}<dialog class="media-dialog"><button class="dialog-close" type="button" aria-label="닫기">×</button><div class="dialog-content"></div></dialog><button class="back-top" type="button" aria-label="맨 위로 이동" hidden>↑</button><noscript><p class="noscript">메뉴 전환을 사용하려면 JavaScript를 활성화하세요.</p><style>.page-panel[hidden]{{display:block!important}}</style></noscript></body></html>'''
 # Normalize known contact strings without altering other content.
 document=document.replace('○ sjyu@changwon.ac.kr / 055-213-3098','○ <a href="mailto:sjyu@changwon.ac.kr">sjyu@changwon.ac.kr</a> / <a href="tel:+82552133098">055-213-3098</a>')

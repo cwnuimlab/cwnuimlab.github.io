@@ -17,8 +17,20 @@
     if(section&&![...panel.querySelectorAll("[data-section]")].some(x=>x.dataset.section===section))return null;
     return {page,section};
   };
-  const getRoute=()=> (location.hash&&location.hash!=="#"&&routeFrom(location.hash))||routeFrom(location.pathname)||{page:"home",section:""};
+  const validAnchor=(r,hash)=>{
+    if(!hash||!/^#[a-zA-Z0-9_-]+$/.test(hash))return "";
+    const id=hash.slice(1),node=document.getElementById(id),panel=panels.find(p=>p.dataset.page===r.page);
+    return node&&panel?.contains(node)?id:"";
+  };
+  const getRoute=()=>{
+    const legacy=location.hash&&location.hash!=="#"&&routeFrom(location.hash);
+    if(legacy)return legacy;
+    const r=routeFrom(location.pathname)||{page:"home",section:""};
+    const anchor=validAnchor(r,location.hash);
+    return anchor?{...r,anchor}:r;
+  };
   const routePath=r=>"/"+r.page+(r.section?"/"+r.section:"");
+  const routeKey=r=>routePath(r)+(r.anchor?"#"+r.anchor:"");
   function cleanQuery(){
     const query=new URLSearchParams(location.search);
     for(const key of [...query.keys()])if(/^utm_/i.test(key))query.delete(key);
@@ -55,7 +67,7 @@
   function activeSection(section){
     const panel=document.querySelector('[data-page="'+active+'"]');
     panel?.querySelectorAll("[data-subnav]").forEach(a=>{
-      const selected=a.dataset.subnav===section;
+      const selected=a.dataset.subnav===(active==="research"&&section==="interests"?"spatial-ai":section);
       a.classList.toggle("active",selected);
       if(selected)a.setAttribute("aria-current","location");
       else a.removeAttribute("aria-current");
@@ -78,17 +90,22 @@
   function scheduleScroll(){if(!frame)frame=requestAnimationFrame(updateScroll)}
   addEventListener("scroll",scheduleScroll,{passive:true});
   addEventListener("resize",scheduleScroll,{passive:true});
-  function jump(panel,section,smooth){
-    const target=section?document.getElementById(active+"-"+section):null;
+  function jump(panel,section,smooth,anchor=""){
+    let target=anchor?document.getElementById(anchor):null;
+    if(target?.classList.contains("pub-item")&&(target.hidden||target.closest(".pub-year")?.hidden||target.closest(".pub-category")?.hidden)){
+      const searchInput=document.querySelector("#pub-search"),yearInput=document.querySelector("#pub-year");
+      searchInput.value="";yearInput.value="";searchInput.dispatchEvent(new Event("input"));
+    }
+    if(!target||!panel.contains(target))target=section?document.getElementById(active+"-"+section):null;
     const offset=(header?.offsetHeight||0)+(panel.querySelector(".section-navigation")?.offsetHeight||0)+18;
     scrollTo({top:target?Math.max(0,target.getBoundingClientRect().top+scrollY-offset):0,behavior:smooth?behavior():"instant"});
-    if(target)activeSection(section);else activeSection(panel.querySelector("[data-section]")?.dataset.section||"");
+    if(target)activeSection(target.closest("[data-section]")?.dataset.section||section);else activeSection(panel.querySelector("[data-section]")?.dataset.section||"");
     scheduleScroll();
   }
   const revealObserver="IntersectionObserver" in window&&!reduce.matches?new IntersectionObserver(entries=>{
     for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add("appeared");revealObserver.unobserve(entry.target)}
   },{threshold:.07}):null;
-  function show({page,section},smooth=false){
+  function show({page,section,anchor=""},smooth=false){
     const panel=panels.find(p=>p.dataset.page===page),switched=active!==page;
     if(!panel)return;
     panels.forEach(p=>p.hidden=p!==panel);
@@ -96,7 +113,7 @@
       const yes=a.dataset.mainNav===page;
       a.classList.toggle("active",yes);if(yes)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
     }
-    active=page;document.body.dataset.activePage=page;document.body.classList.toggle("home-scrolled",page==="home"&&scrollY>16);currentRoute=page+(section?"/"+section:"");
+    active=page;document.body.dataset.activePage=page;document.body.classList.toggle("home-scrolled",page==="home"&&scrollY>16);currentRoute=routeKey({page,section,anchor});
     document.title=(page==="home"?"IMLab":panel.getAttribute("aria-label")+" | IMLab")+" · 국립창원대학교";
     const canonical="https://cwnuimlab.github.io/"+page;
     document.querySelector('link[rel="canonical"]')?.setAttribute("href",canonical);
@@ -107,11 +124,11 @@
     clearTimeout(routeTimer);
     // A page switch resets immediately; the in-page navigation is the smooth transition.
     if(switched)scrollTo({top:0,behavior:"instant"});
-    requestAnimationFrame(()=>jump(panel,section,smooth&&!switched));
+    requestAnimationFrame(()=>jump(panel,section,smooth&&!switched,anchor));
     if(document.querySelector(".media-dialog")?.open)document.querySelector(".media-dialog").close();
   }
   function navigate(r){
-    const dest=routePath(r);
+    const dest=routeKey(r);
     if(location.pathname+location.search+location.hash!==dest)history.pushState(null,"",dest);
     show(r,true);
   }
@@ -120,11 +137,15 @@
     if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.hasAttribute("download")||(a.target&&a.target!=="_self"))return;
     const href=a.getAttribute("href");
     if(href==="#main")return;
+    if(a.matches(".brand,.footer-lab-brand")){
+      const selection=window.getSelection();if(selection&&!selection.isCollapsed&&a.contains(selection.anchorNode)){e.preventDefault();return}
+    }
     let r=null;
     if(href.startsWith("#"))r=routeFrom(href);
     else if(href.startsWith("/")&&!href.startsWith("//")){
       const target=new URL(href,location.href);
       r=routeFrom(target.pathname);
+      if(r){const anchor=validAnchor(r,target.hash);if(anchor)r={...r,anchor}}
     }
     if(!r)return;
     e.preventDefault();
@@ -133,10 +154,46 @@
   });
   function restoreRoute(){
     const r=getRoute();normalize(r);
-    if(r.page+(r.section?"/"+r.section:"")!==currentRoute)show(r,false);
+    if(routeKey(r)!==currentRoute)show(r,false);
   }
   addEventListener("hashchange",restoreRoute);
   addEventListener("popstate",restoreRoute);
+  // Research pages: highlight contextual paths on hover/focus and lock the
+  // selected stage on click. Descriptions and all 12 topic cards stay accessible.
+  const researchReveal="IntersectionObserver" in window&&!reduce.matches?new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("research-enter");researchReveal.unobserve(entry.target)}});
+  },{threshold:.12}):null;
+  if(researchReveal)document.querySelectorAll(".research-reveal").forEach(el=>researchReveal.observe(el));
+  document.querySelectorAll("[data-research-flow]").forEach(graph=>{
+    const field=graph.closest(".research-field"),nodes=[...graph.querySelectorAll("[data-flow-node]")],
+      title=graph.querySelector("[data-flow-detail-title]"),copy=graph.querySelector("[data-flow-detail-copy]"),
+      link=graph.querySelector("[data-flow-detail-link]"),paths=[...graph.querySelectorAll("[data-flow-path]")],
+      cards=[...field.querySelectorAll("[data-research-topic]")];
+    let selected=nodes.find(n=>n.getAttribute("aria-pressed")==="true")||nodes[0];
+    function display(node){
+      const topic=node.dataset.flowTopic;
+      nodes.forEach(n=>n.classList.toggle("is-node-active",n===node));
+      paths.forEach(p=>p.classList.toggle("is-path-active",p.dataset.flowPath===topic));
+      cards.forEach(c=>c.classList.toggle("is-topic-active",c.dataset.researchTopic===topic));
+      title.textContent=node.dataset.flowTitle;copy.textContent=node.dataset.flowDetail;
+      link.href="/research/"+field.dataset.section+"#research-topic-"+topic;
+    }
+    function choose(node){
+      selected=node;nodes.forEach(n=>n.setAttribute("aria-pressed",String(n===selected)));display(node);
+    }
+    nodes.forEach((node,i)=>{
+      node.addEventListener("pointerenter",e=>{if(e.pointerType!=="touch")display(node)});
+      node.addEventListener("pointerleave",()=>display(selected));
+      node.addEventListener("focus",()=>display(node));
+      node.addEventListener("blur",()=>display(selected));
+      node.addEventListener("click",()=>choose(node));
+      node.addEventListener("keydown",e=>{
+        const move={ArrowRight:1,ArrowLeft:-1,ArrowDown:3,ArrowUp:-3}[e.key];
+        if(move===undefined)return;e.preventDefault();nodes[(i+move+nodes.length)%nodes.length].focus();
+      });
+    });
+    choose(selected);
+  });
   // Research field showcase: click, keyboard navigation, and polite auto rotation.
   const topicTabs=[...document.querySelectorAll("[data-topic]")],topicPanels=[...document.querySelectorAll("[role=tabpanel]")];
   let topicIndex=0,topicTouched=false,topicHover=false;

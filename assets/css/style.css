@@ -409,3 +409,66 @@ body[data-active-page="home"] .theme-toggle:hover{background:#ffffff20;border-co
 :root[data-theme="dark"] .dialog-close{background:var(--card-raised);color:var(--ink)}
 :root[data-theme="dark"] .site-footer{background:#081321;border-top:1px solid var(--border)}
 :root[data-theme="dark"] .copyright{border-color:var(--border)}
+
+/* Shared translucent navigation: transparent over the hero, theme glass elsewhere. */
+:root{
+  --nav-glass:rgba(255,255,255,.88);
+  --nav-glass-border:rgba(188,207,220,.62);
+  --nav-dropdown-glass:rgba(255,255,255,.96);
+}
+:root[data-theme="dark"]{
+  --nav-glass:rgba(11,21,36,.88);
+  --nav-glass-border:rgba(72,98,125,.52);
+  --nav-dropdown-glass:rgba(19,34,52,.96);
+}
+:root .site-header,:root[data-theme="dark"] .site-header,
+:root body[data-active-page="home"].home-scrolled .site-header,
+:root[data-theme="dark"] body[data-active-page="home"].home-scrolled .site-header{
+  background:var(--nav-glass);
+  border-bottom-color:var(--nav-glass-border);
+  -webkit-backdrop-filter:blur(18px) saturate(125%);
+  backdrop-filter:blur(18px) saturate(125%);
+}
+:root body[data-active-page="home"]:not(.home-scrolled) .site-header,
+:root[data-theme="dark"] body[data-active-page="home"]:not(.home-scrolled) .site-header{
+  background:transparent;
+  border-bottom-color:#ffffff30;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+:root .section-navigation,:root[data-theme="dark"] .section-navigation{
+  background:var(--nav-glass);
+  border-bottom-color:var(--nav-glass-border);
+  -webkit-backdrop-filter:blur(16px) saturate(120%);
+  backdrop-filter:blur(16px) saturate(120%);
+}
+:root .nav-dropdown,:root[data-theme="dark"] .nav-dropdown,
+:root[data-theme="light"] body[data-active-page="home"].home-scrolled .nav-dropdown,
+:root[data-theme="dark"] body[data-active-page="home"] .nav-dropdown{
+  background:var(--nav-dropdown-glass);
+  border-color:var(--nav-glass-border);
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+}
+/* Light-home overlay uses white navigation only while the header is transparent. */
+:root[data-theme="light"] body[data-active-page="home"].home-scrolled .brand .lab-brand-text strong{color:#153b60}
+:root[data-theme="light"] body[data-active-page="home"].home-scrolled .brand .lab-brand-text small{color:#526b82}
+:root[data-theme="light"] body[data-active-page="home"].home-scrolled .nav-link{color:var(--ink)}
+:root[data-theme="light"] body[data-active-page="home"].home-scrolled .nav-link.active{color:var(--blue-dark)}
+:root[data-theme="light"] body[data-active-page="home"].home-scrolled .nav-link::after{background:var(--blue)}
+:root[data-theme="light"] body[data-active-page="home"].home-scrolled .nav-expand{color:#587080}
+:root[data-theme="light"] body[data-active-page="home"].home-scrolled .nav-dropdown a{color:var(--ink)}
+:root[data-theme="light"] body[data-active-page="home"].home-scrolled .nav-dropdown a:hover,
+:root[data-theme="light"] body[data-active-page="home"].home-scrolled .nav-dropdown a:focus-visible{background:var(--surface);color:var(--blue-dark)}
+:root[data-theme="light"] body[data-active-page="home"].home-scrolled .theme-toggle{background:#ffffff65;border-color:var(--border);color:var(--ink)}
+:root[data-theme="light"] body[data-active-page="home"].home-scrolled .theme-toggle:hover{background:var(--surface);color:var(--blue-dark)}
+.brand .lab-brand-text strong,.brand .lab-brand-text small,.nav-link,.nav-expand{transition:color .2s ease}
+@media(max-width:970px){
+  :root .main-nav,:root[data-theme="dark"] .main-nav,
+  :root[data-theme="light"] body[data-active-page="home"].home-scrolled .main-nav,
+  :root[data-theme="dark"] body[data-active-page="home"] .main-nav{background:var(--nav-dropdown-glass);border-bottom-color:var(--nav-glass-border);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+  :root[data-theme="light"] body[data-active-page="home"].home-scrolled .nav-item{border-bottom-color:var(--border)}
+  :root[data-theme="light"] body[data-active-page="home"].home-scrolled .menu-toggle{background:#ffffff65;border-color:var(--border)}
+  :root[data-theme="light"] body[data-active-page="home"].home-scrolled .menu-toggle span{background:#21465a}
+}
+@media(prefers-reduced-motion:reduce){.brand .lab-brand-text strong,.brand .lab-brand-text small,.nav-link,.nav-expand{transition:none}}

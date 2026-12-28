@@ -57,3 +57,75 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .home-contact p br{display:initial}
 @keyframes settle-in{from{opacity:.65;transform:translateY(8px)}to{opacity:1;transform:none}}
 .appeared>.section-heading,.home-section.appeared>.wrap{animation:settle-in .38s ease-out both}
+
+/* Home: a single image-led hero and transparent navigation; inner pages retain the white header. */
+.site-header{transition:background .24s,border-color .24s,backdrop-filter .24s}
+.brand img{width:clamp(235px,24vw,305px);height:auto;object-fit:contain}
+.brand .brand-logo-light{display:none}
+body[data-active-page="home"] .site-header{margin-bottom:calc(-1 * var(--nav));background:transparent;border-bottom-color:#ffffff30;backdrop-filter:none}
+body[data-active-page="home"] .site-header .brand-logo-dark{display:none}
+body[data-active-page="home"] .site-header .brand-logo-light{display:block}
+body[data-active-page="home"] .site-header .nav-link,
+body[data-active-page="home"] .site-header .nav-expand{color:#fff}
+body[data-active-page="home"] .site-header .nav-link::after{background:#fff}
+body[data-active-page="home"].home-scrolled .site-header{background:#0b2338ed;backdrop-filter:blur(16px);border-bottom-color:#ffffff26}
+body[data-active-page="home"] .site-header .nav-dropdown{background:#102d43f5;border-color:#ffffff25;box-shadow:0 12px 30px #06152340}
+body[data-active-page="home"] .site-header .nav-dropdown a{color:#fff}
+body[data-active-page="home"] .site-header .nav-dropdown a:hover,
+body[data-active-page="home"] .site-header .nav-dropdown a:focus-visible{background:#ffffff16;color:#fff}
+.hero{max-width:none;min-height:calc(clamp(470px,40vw,595px) + var(--nav))}
+.hero:before{background:linear-gradient(180deg,#04162eaa 0%,#04162e00 30%),linear-gradient(90deg,rgba(5,19,41,.76) 0%,rgba(5,19,41,.29) 54%,rgba(5,19,41,0) 88%)}
+.hero-content{padding-top:calc(60px + var(--nav));max-width:600px}
+.hero h1,.hero h1 em{color:#fff}
+.hero-description{max-width:550px}
+
+/* Journal digest: publication dates and citation metadata, using the original source links. */
+.recent-paper{grid-template-columns:158px minmax(0,1fr);align-items:start;gap:24px}
+.paper-source strong{font-size:1.05rem;line-height:1.5;white-space:nowrap}
+.paper-source .paper-status{color:var(--blue-dark);font-size:.78rem;font-weight:650;letter-spacing:.03em}
+.paper-title{display:inline;font-size:1.06rem;font-weight:710;color:var(--ink)}
+.recent-paper .paper-title{color:var(--ink)}
+.recent-paper .paper-title:hover{color:var(--blue-dark)}
+.recent-paper .paper-title span{display:inline-block;font-size:.84em;color:var(--blue)}
+.paper-venue{margin:5px 0 0;color:var(--blue-dark);font-size:.9rem;font-weight:650}
+.paper-authors{margin:3px 0 0;color:var(--muted);font-size:.87rem;line-height:1.5}
+.publication-series{display:inline-block;margin:6px 0 0 8px;padding:1px 8px;background:#edf5f9;color:var(--blue-dark);border-radius:4px;font-size:.78rem;font-weight:600;white-space:nowrap}
+
+/* Both activity views share identical cards; the home view scrolls horizontally. */
+.carousel-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 45px)/4);gap:15px;align-items:stretch;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:3px 0 8px}
+.carousel-track::-webkit-scrollbar{display:none}
+.carousel-track:focus-visible{outline:2px solid var(--blue);outline-offset:5px;border-radius:var(--radius)}
+.carousel-track .photo-card{scroll-snap-align:start}
+.carousel-track .photo-card figcaption{font-size:.89rem;padding:11px 12px;min-height:67px}
+.carousel-track .photo-card:hover{transform:none}
+.carousel-controls{display:flex;justify-content:flex-end;align-items:center;gap:7px;margin-top:12px}
+.carousel-button{display:grid;place-items:center;width:39px;height:39px;background:white;color:var(--blue-dark);border:1px solid var(--border);border-radius:50%;font-size:1.1rem;font-weight:650;line-height:1;transition:background .18s,color .18s,border-color .18s}
+.carousel-button:hover{background:var(--blue-dark);border-color:var(--blue-dark);color:#fff}
+.carousel-toggle{font-size:.92rem}
+.carousel-toggle[aria-pressed="true"]{background:var(--surface)}
+
+/* Original transparent brand artwork, with no artificial white tile or padding. */
+.footer-brand{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;margin:0 0 20px}
+.footer-brand img{height:auto;max-width:100%;object-fit:contain;background:none;border-radius:0;padding:0}
+.footer-brand .footer-lab-logo{width:258px}
+.footer-brand .footer-university-logo{width:190px}
+@media(max-width:970px){
+  .brand img{width:clamp(190px,38vw,300px)}
+  body[data-active-page="home"] .main-nav{background:#102d43f7;border-bottom-color:#ffffff26}
+  body[data-active-page="home"] .nav-item{border-bottom-color:#ffffff20}
+  body[data-active-page="home"] .menu-toggle{background:#0b233866;border-color:#ffffff48}
+  body[data-active-page="home"] .menu-toggle span{background:white}
+  .hero{min-height:calc(500px + var(--nav))}
+  .carousel-track{grid-auto-columns:calc((100% - 30px)/3)}
+}
+@media(max-width:640px){
+  .brand img{width:min(245px,calc(100vw - 100px))}
+  .hero{min-height:calc(475px + var(--nav))}
+  .hero-content{padding-top:calc(44px + var(--nav))}
+  .recent-paper{grid-template-columns:1fr;gap:6px}
+  .carousel-track{grid-auto-columns:calc((100% - 12px)/2);gap:12px}
+  .carousel-track .photo-card figcaption{padding:9px 10px;font-size:.84rem}
+  .footer-brand .footer-lab-logo{width:230px}
+  .footer-brand .footer-university-logo{width:170px}
+}
+@media(prefers-reduced-motion:reduce){.site-header,.carousel-button{transition:none}}

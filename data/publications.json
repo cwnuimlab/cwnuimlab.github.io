@@ -514,32 +514,6 @@
         "doi_or_url": ""
       }
     ],
-    "International Chapters & Proceedings": [
-      {
-        "citation": "[04] Sunjin Yu, Kwontaeg Choi, Sangyoun Lee. Automatic Pose-normalized 3D Face Modeling and Recognition Systems. Advances in Image and Video Technology, Lecture Notes in Computer Science, 652–661. 2006.12.09. https://doi.org/10.1007/11949534_65",
-        "html": "<p>[04] Sunjin Yu, Kwontaeg Choi, Sangyoun Lee. Automatic Pose-normalized 3D Face Modeling and Recognition Systems. Advances in Image and Video Technology, Lecture Notes in Computer Science, 652–661. 2006.12.09. <a href=\"https://doi.org/10.1007/11949534_65\" target=\"_blank\" rel=\"noopener noreferrer\">https://doi.org/10.1007/11949534_65</a></p>",
-        "year": "2006",
-        "doi_or_url": "https://doi.org/10.1007/11949534_65"
-      },
-      {
-        "citation": "[03] Sunjin Yu, Hyobin Lee, Jaihie Kim, Sangyoun Lee. Robust Design of Face Recognition Systems. Computational Science and Its Applications, Lecture Notes in Computer Science, 96–105. 2006.05.11. https://doi.org/10.1007/11751588_11",
-        "html": "<p>[03] Sunjin Yu, Hyobin Lee, Jaihie Kim, Sangyoun Lee. Robust Design of Face Recognition Systems. Computational Science and Its Applications, Lecture Notes in Computer Science, 96–105. 2006.05.11. <a href=\"https://doi.org/10.1007/11751588_11\" target=\"_blank\" rel=\"noopener noreferrer\">https://doi.org/10.1007/11751588_11</a></p>",
-        "year": "2006",
-        "doi_or_url": "https://doi.org/10.1007/11751588_11"
-      },
-      {
-        "citation": "[02] Ildo Kim, Sangki Kim, Sunjin Yu, Sangyoun Lee. Robust 3D Face Data Acquisition Using a Sequential Color-Coded Pattern and Stereo Camera System. Computational Science and Its Applications, Lecture Notes in Computer Science, 87–95. 2006.05.11. https://doi.org/10.1007/11751588_10",
-        "html": "<p>[02] Ildo Kim, Sangki Kim, Sunjin Yu, Sangyoun Lee. Robust 3D Face Data Acquisition Using a Sequential Color-Coded Pattern and Stereo Camera System. Computational Science and Its Applications, Lecture Notes in Computer Science, 87–95. 2006.05.11. <a href=\"https://doi.org/10.1007/11751588_10\" target=\"_blank\" rel=\"noopener noreferrer\">https://doi.org/10.1007/11751588_10</a></p>",
-        "year": "2006",
-        "doi_or_url": "https://doi.org/10.1007/11751588_10"
-      },
-      {
-        "citation": "[01] Byoungwoo Kim, Sunjin Yu, Sangyoun Lee, Jaihie Kim. Rapid 3D Face Data Acquisition Using a Color Coded Pattern and a Stereo Camera System. Advances in Biometrics, Lecture Notes in Computer Science, 26–32. 2005.12.09. https://doi.org/10.1007/11608288_4",
-        "html": "<p>[01] Byoungwoo Kim, Sunjin Yu, Sangyoun Lee, Jaihie Kim. Rapid 3D Face Data Acquisition Using a Color Coded Pattern and a Stereo Camera System. Advances in Biometrics, Lecture Notes in Computer Science, 26–32. 2005.12.09. <a href=\"https://doi.org/10.1007/11608288_4\" target=\"_blank\" rel=\"noopener noreferrer\">https://doi.org/10.1007/11608288_4</a></p>",
-        "year": "2005",
-        "doi_or_url": "https://doi.org/10.1007/11608288_4"
-      }
-    ],
     "International Conferences": [
       {
         "citation": "[39] Donghyun Woo, Gongkyu Byeon, Sunjin Yu. Integration of DEM and OSM Data for Development of VR-Based Vehicle Driving Simulation. International Conference On Consumer Electronics (ICCE) Asia 2024. 2024.11. https://doi.org/10.1109/icce-asia63397.2024.10773959",
@@ -1412,6 +1386,36 @@
         "html": "<p>[01] 차량 검출 방법 및 시스템 (10-1060321, 2011.08.23 등록)</p>",
         "year": "2011",
         "doi_or_url": ""
+      }
+    ],
+    "International Conference Proceedings": [
+      {
+        "citation": "[04] Sunjin Yu, Kwontaeg Choi, Sangyoun Lee. Automatic Pose-normalized 3D Face Modeling and Recognition Systems. Advances in Image and Video Technology, Lecture Notes in Computer Science, 652–661. 2006.12.09. https://doi.org/10.1007/11949534_65",
+        "html": "<p>[04] Sunjin Yu, Kwontaeg Choi, Sangyoun Lee. Automatic Pose-normalized 3D Face Modeling and Recognition Systems. Advances in Image and Video Technology, Lecture Notes in Computer Science, 652–661. 2006.12.09. <a href=\"https://doi.org/10.1007/11949534_65\" target=\"_blank\" rel=\"noopener noreferrer\">https://doi.org/10.1007/11949534_65</a></p>",
+        "year": "2006",
+        "doi_or_url": "https://doi.org/10.1007/11949534_65",
+        "publication_series": "Springer LNCS"
+      },
+      {
+        "citation": "[03] Sunjin Yu, Hyobin Lee, Jaihie Kim, Sangyoun Lee. Robust Design of Face Recognition Systems. Computational Science and Its Applications, Lecture Notes in Computer Science, 96–105. 2006.05.11. https://doi.org/10.1007/11751588_11",
+        "html": "<p>[03] Sunjin Yu, Hyobin Lee, Jaihie Kim, Sangyoun Lee. Robust Design of Face Recognition Systems. Computational Science and Its Applications, Lecture Notes in Computer Science, 96–105. 2006.05.11. <a href=\"https://doi.org/10.1007/11751588_11\" target=\"_blank\" rel=\"noopener noreferrer\">https://doi.org/10.1007/11751588_11</a></p>",
+        "year": "2006",
+        "doi_or_url": "https://doi.org/10.1007/11751588_11",
+        "publication_series": "Springer LNCS"
+      },
+      {
+        "citation": "[02] Ildo Kim, Sangki Kim, Sunjin Yu, Sangyoun Lee. Robust 3D Face Data Acquisition Using a Sequential Color-Coded Pattern and Stereo Camera System. Computational Science and Its Applications, Lecture Notes in Computer Science, 87–95. 2006.05.11. https://doi.org/10.1007/11751588_10",
+        "html": "<p>[02] Ildo Kim, Sangki Kim, Sunjin Yu, Sangyoun Lee. Robust 3D Face Data Acquisition Using a Sequential Color-Coded Pattern and Stereo Camera System. Computational Science and Its Applications, Lecture Notes in Computer Science, 87–95. 2006.05.11. <a href=\"https://doi.org/10.1007/11751588_10\" target=\"_blank\" rel=\"noopener noreferrer\">https://doi.org/10.1007/11751588_10</a></p>",
+        "year": "2006",
+        "doi_or_url": "https://doi.org/10.1007/11751588_10",
+        "publication_series": "Springer LNCS"
+      },
+      {
+        "citation": "[01] Byoungwoo Kim, Sunjin Yu, Sangyoun Lee, Jaihie Kim. Rapid 3D Face Data Acquisition Using a Color Coded Pattern and a Stereo Camera System. Advances in Biometrics, Lecture Notes in Computer Science, 26–32. 2005.12.09. https://doi.org/10.1007/11608288_4",
+        "html": "<p>[01] Byoungwoo Kim, Sunjin Yu, Sangyoun Lee, Jaihie Kim. Rapid 3D Face Data Acquisition Using a Color Coded Pattern and a Stereo Camera System. Advances in Biometrics, Lecture Notes in Computer Science, 26–32. 2005.12.09. <a href=\"https://doi.org/10.1007/11608288_4\" target=\"_blank\" rel=\"noopener noreferrer\">https://doi.org/10.1007/11608288_4</a></p>",
+        "year": "2005",
+        "doi_or_url": "https://doi.org/10.1007/11608288_4",
+        "publication_series": "Springer LNCS"
       }
     ]
   }

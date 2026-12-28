@@ -14,7 +14,7 @@ ROUTES={
  'members':('Members','교수 및 연구실 구성원',[('professor','Professor'),('current','Current Members'),('alumni','Alumni'),('undergraduate','Undergraduate')]),
  'research':('Research','핵심 연구 분야와 연구 데모',[('interests','Research Interests'),('demos','Research Demos')]),
  'projects':('Projects','연구개발 및 비연구개발 과제',[('rd','R&D Projects'),('non-rd','Non-R&D Projects')]),
- 'publications':('Publications','논문, 학술대회, 저서 및 특허',[('journals','Journals'),('conferences','Conferences'),('books','Chapters & Books'),('patents','Patents')]),
+ 'publications':('Publications','논문, 학술대회, 저서 및 특허',[('journals','Journals'),('conferences','Conferences'),('books','Books'),('patents','Patents')]),
  'gallery':('Gallery','연구실 활동, 보유 기자재 및 수상',[('activities','Activities'),('equipment','Equipment'),('awards','Awards')]),
  'lectures':('Lectures','강의 및 교육 활동',[('present','Present'),('previous','Previous')]),
  'contact':('Contact','연구실 위치, 연락처 및 연구생 모집',[('location','Contact & Location'),('recruitment','Recruitment')])
@@ -47,9 +47,11 @@ def navbar():
   submenu=''.join(f'<a href="{url(route,key)}">{esc(label)}</a>' for key,label in subs)
   items.append(f'<div class="nav-item"><a class="nav-link" href="#{route}" data-main-nav="{route}">{name}</a>'+ (f'<button class="nav-expand" aria-label="{name} 하위 메뉴" aria-expanded="false">⌄</button><div class="nav-dropdown">{submenu}</div>' if submenu else '')+'</div>')
  return ''.join(items)
+def logo(name,alt,cls=''):
+ return f'<img class="{cls}" src="./assets/images/logos/{name}" alt="{esc(alt)}">'
 def footer():
  n=''.join(f'<a href="#{k}">{v[0]}</a>' for k,v in ROUTES.items())
- return f'''<footer class="site-footer"><div class="wrap footer-grid"><div><div class="footer-brand"><img src="./{lab['favicon']}" alt="IMLab" width="42" height="42"><div><strong>Intelligent &amp; Immersive Media Lab.</strong><small>국립창원대학교 지능형 실감미디어 연구실</small></div></div><p>교수 연구실: 국제교류원(사림아너스) 203호<br>학생 연구실: 4호관(EON관) 201호·202호</p><p><a href="mailto:sjyu@changwon.ac.kr">sjyu@changwon.ac.kr</a> · <a href="tel:+82552133098">055-213-3098</a></p></div><nav class="footer-nav" aria-label="Footer navigation">{n}</nav></div><div class="wrap copyright">© 2020 Intelligent &amp; Immersive Media Lab, Changwon National University.</div></footer>'''
+ return f'''<footer class="site-footer"><div class="wrap footer-grid"><div><div class="footer-brand">{logo('imlab-short-white.webp','지능형 실감미디어 연구실','footer-lab-logo')}{logo('university-kor-white.webp','국립창원대학교','footer-university-logo')}</div><p>교수 연구실: 국제교류원(사림아너스) 203호<br>학생 연구실: 4호관(EON관) 201호·202호</p><p><a href="mailto:sjyu@changwon.ac.kr">sjyu@changwon.ac.kr</a> · <a href="tel:+82552133098">055-213-3098</a></p></div><nav class="footer-nav" aria-label="Footer navigation">{n}</nav></div><div class="wrap copyright">© 2020 Intelligent &amp; Immersive Media Lab, Changwon National University.</div></footer>'''
 def media(src,caption,kind='photo'):
  return f'<button class="image-open {kind}" type="button" data-image="{esc(src)}" data-caption="{esc(caption)}" aria-label="{esc(caption or "이미지")} 확대"><img src="{esc(src)}" alt="{esc(caption)}" loading="lazy" decoding="async"></button>'
 def photo_info(c):
@@ -71,25 +73,56 @@ for c in hs[3]['columns']:
  topics.append((name,details,src))
 # Home: image-led introduction and a genuine interactive research showcase.
 intro=clean(hs[1]['columns'][0]['html'])
-recent=col_html(hs[5]);recent=re.sub(r'<h2[^>]*>.*?</h2>','',recent,count=1,flags=re.S)
-recent_entries=re.findall(r'<p[^>]*>(.*?)</p>',recent,re.S)
+# The homepage derives its latest papers from exactly the same journal records as Publications.
+def journal_summary(v):
+ citation=re.sub(r'^\[\d+\]\s*','',v['citation'])
+ citation=re.split(r'\s+https?://',citation,maxsplit=1)[0]
+ matches=list(re.finditer(r'\b((?:19|20)\d{2})\.(\d{1,2})(?:\.(\d{1,2}))?(?!\d)',citation))
+ if matches:
+  m=matches[-1]; parts=[int(x) if x else 0 for x in m.groups()]
+  date='.'.join(f'{x:02d}' if i else str(x) for i,x in enumerate(parts) if x)
+ else:
+  parts=[int(v['year'] or 0),0,0]; date=v['year']
+ accepted=bool(re.search(r'\bAccepted\b',citation,re.I))
+ # Explicit structured metadata may be supplied for unusual citation formats.
+ split=re.split(r'(?<!\b[A-Z])(?<!\bJr)(?<!\bSr)\.\s+',citation,maxsplit=2)
+ authors=v.get('authors',split[0] if len(split)>1 else '')
+ title=v.get('title',split[1] if len(split)>2 else citation)
+ venue=v.get('venue',split[2].split(',',1)[0].rstrip('.') if len(split)>2 else '')
+ return tuple(parts),date,accepted,authors,title,venue
+journal_records=publications['International Journals']+publications['Domestic Journals']
+recent_records=sorted(journal_records,key=lambda v:journal_summary(v)[0],reverse=True)[:5]
 recent_html=''
-for item in recent_entries:
- m=re.match(r'(20\d{2})\s*○\s*([^<]+)<br\s*/?>',item)
- if m:recent_html+=f'<article class="recent-paper"><div class="paper-source"><strong>{m[1]}</strong><span>{esc(m[2])}</span></div><div>{item[m.end():]}</div></article>'
- else:recent_html+='<article class="recent-paper">'+item+'</article>'
-activity_cols=[c for s in gallery[3:11] for c in s['columns'] if c['image_count']]
-activity_cols.sort(key=lambda c:max([int(i) for i in re.findall(r'\b20\d{2}\b',c['text'])] or [0]),reverse=True)
+for v in recent_records:
+ date_key,date,accepted,authors,title,venue=journal_summary(v)
+ target=v.get('doi_or_url','')
+ title_html=f'<a class="paper-title" href="{esc(target)}" target="_blank" rel="noopener noreferrer">{esc(title)} <span aria-hidden="true">↗</span></a>' if target else f'<strong class="paper-title">{esc(title)}</strong>'
+ status='<span class="paper-status">Accepted</span>' if accepted else ''
+ recent_html+=f'<article class="recent-paper"><div class="paper-source"><strong>{esc(date)}</strong>{status}</div><div>{title_html}<p class="paper-venue">{esc(venue)}</p><p class="paper-authors">{esc(authors)}</p></div></article>'
+
+# Single chronological source for Gallery Activities and the homepage carousel.
+def gallery_section(title):
+ start=next(i for i,s in enumerate(gallery) if s['heading']==title)+1
+ end=next((i for i in range(start,len(gallery)) if gallery[i]['heading']),len(gallery))
+ return gallery[start:end]
+def activity_sort_key(c):
+ value=c.get('activity_sort_date','')
+ if not value:
+  m=re.search(r'\b20\d{2}\b',c['text']);value=m[0] if m else ''
+ return tuple((list(map(int,value.split('-')))+[0,0,0])[:3]) if value else (0,0,0)
+activity_cols=sorted((c for s in gallery_section('[연구실 주요 활동]') for c in s['columns'] if c['image_count'] and not c.get('hidden_from_activities')),key=activity_sort_key,reverse=True)
+home_activity_cards=''.join(figure(c) for c in activity_cols)
+carousel=f'''<div class="activity-carousel" aria-label="연구실 활동 슬라이드"><div class="carousel-track" id="home-activity-track" tabindex="0" aria-label="연구실 활동 사진">{home_activity_cards}</div><div class="carousel-controls"><button class="carousel-button" type="button" data-carousel-prev aria-controls="home-activity-track" aria-label="이전 활동">←</button><button class="carousel-button carousel-toggle" type="button" data-carousel-toggle aria-controls="home-activity-track" aria-label="자동 스크롤 일시 정지" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button><button class="carousel-button" type="button" data-carousel-next aria-controls="home-activity-track" aria-label="다음 활동">→</button></div></div>'''
 topic_buttons=''.join(f'<button class="topic-tab" role="tab" id="topic-tab-{i}" aria-controls="topic-panel-{i}" aria-selected="{str(i==0).lower()}" tabindex="{0 if i==0 else -1}" data-topic="{i}"><span>{esc(t[0])}</span><span class="topic-arrow" aria-hidden="true">→</span></button>' for i,t in enumerate(topics))
 topic_panels=''.join(f'<div class="topic-panel" id="topic-panel-{i}" role="tabpanel" aria-labelledby="topic-tab-{i}" {"" if i==0 else "hidden"}><img src="{esc(t[2])}" alt="{esc(t[0])}" loading="lazy" decoding="async"><div class="topic-copy"><h3>{esc(t[0])}</h3><p>{esc(t[1])}</p>{link("연구 상세 보기","research/interests","text-link")}</div></div>' for i,t in enumerate(topics))
-hero_desc='인공지능과 컴퓨터비전으로 현실을 이해하고, XR과 디지털 트윈을 통해 현실과 가상 세계를 연결합니다.'
+hero_desc='인공지능과 컴퓨터비전을 기반으로 현실 공간을 인지·이해하고, XR과 디지털 트윈을 통해 현실과 가상 세계를 융합하는 기술을 연구합니다.'
 home=f'''<section class="page-panel home-panel" data-page="home" id="page-home" aria-label="Home">
- <section class="hero" style="--hero:url('/{lab['hero']}')"><div class="wrap hero-inner"><div class="hero-content"><p class="hero-kicker">CHANGWON NATIONAL UNIVERSITY</p><h1>지능형<br><em>실감미디어</em> 연구실</h1><p class="hero-en">Intelligent &amp; Immersive Media Lab.</p><p class="hero-description">{hero_desc}</p><div class="actions">{link('연구 분야 보기','research','button primary')}{link('연구실 지원 문의','contact/recruitment','button glass')}</div></div></div></section>
+ <section class="hero" style="--hero:url('/{lab['hero']}')"><div class="wrap hero-inner"><div class="hero-content"><p class="hero-kicker">CHANGWON NATIONAL UNIVERSITY</p><h1>지능형<br>실감미디어 연구실</h1><p class="hero-en">Intelligent &amp; Immersive Media Lab.</p><p class="hero-description">{hero_desc}</p><div class="actions">{link('연구 분야 보기','research','button primary')}{link('연구실 지원 문의','contact/recruitment','button glass')}</div></div></div></section>
  <section class="home-section"><div class="wrap intro-grid"><div class="intro-copy">{intro}</div><img class="intro-visual" src="./{lab['overview_image']}" alt="IMLab 연구 소개" loading="lazy"></div></section>
  <section class="home-section soft"><div class="wrap">{heading("Research Overview","",link("전체 연구 분야","research","text-link"))}<div class="topics"><div class="topic-tabs" role="tablist" aria-label="연구 분야">{topic_buttons}</div>{topic_panels}</div><div class="actions section-actions">{link("프로젝트 보기","projects","button secondary")}</div></div></section>
  <section class="home-section"><div class="wrap">{heading("Recent Publications","",link("전체 연구실적","publications","text-link"))}<div class="recent-list">{recent_html}</div><div class="actions section-actions">{link("저널 논문","publications/journals","button secondary")}{link("컨퍼런스 논문","publications/conferences","button secondary")}</div></div></section>
- <section class="home-section soft"><div class="wrap">{heading("Lab News & Activities","",link("갤러리 보기","gallery/activities","text-link"))}<div class="photo-grid four">{''.join(figure(c) for c in activity_cols[:4])}</div></div></section>
- <section class="home-section"><div class="wrap home-contact"><div>{col_html(hs[7])}<div class="actions">{link("교수 소개","members/professor","button secondary")}{link("연구원 소개","members/current","button secondary")}</div></div><div class="recruit-highlight">{col_html(hs[9])}{link("모집 안내","contact/recruitment","button primary")}</div></div></section>
+ <section class="home-section soft"><div class="wrap">{heading("Lab News & Activities","",link("갤러리 보기","gallery/activities","text-link"))}{carousel}</div></section>
+ <section class="home-section"><div class="wrap home-contact"><div>{col_html(hs[7])}<div class="actions">{link("교수 소개","members/professor","button secondary")}{link("연구원 소개","members/current","button secondary")}</div></div><div class="recruit-highlight">{col_html(hs[9])}{link("모집 안내","contact/recruitment","button secondary")}</div></div></section>
  </section>'''
 # Members. A profile is data, not an inherited Google Sites nested bullet structure.
 prof=members['professor']['sections'][1]['columns']
@@ -183,18 +216,19 @@ def publist(group):
     # Preserve original citation phrasing, while separating its number from the body.
     m=re.match(r'<p[^>]*>\s*(\[\d+\])\s*(.*?)</p>\s*$',raw,re.S)
     number=m[1] if m else '';citation=m[2] if m else raw
-    body+=f'<article class="pub-item" data-year="{esc(v["year"])}"><span class="citation-number">{esc(number)}</span><div>{citation}</div></article>'
+    series=f'<span class="publication-series">{esc(v["publication_series"])}</span>' if v.get("publication_series") else ''
+    body+=f'<article class="pub-item" data-year="{esc(v["year"])}"><span class="citation-number">{esc(number)}</span><div>{citation}{series}</div></article>'
    body+='</div></div>'
   body+='</div>'
  return body
 ys=sorted({v['year'] for vs in publications.values() for v in vs if v['year']},reverse=True)
 filter_html='<div class="pub-toolbar"><label class="search-field"><span>논문·저자 검색</span><input id="pub-search" type="search" placeholder="제목, 저자, 저널, DOI 검색"></label><label>연도<select id="pub-year"><option value="">전체 연도</option>'+''.join(f'<option value="{y}">{y}</option>' for y in ys)+'</select></label><span id="pub-count" aria-live="polite"></span></div><p class="no-results" hidden>검색 결과가 없습니다.</p>'
-pub_groups=[('journals','Journals',['International Journals','Domestic Journals']),('conferences','Conferences',['International Conferences','Domestic Conferences']),('books','Chapters & Books',['International Chapters & Proceedings','Books']),('patents','Patents',['International Patents','Domestic Patents'])]
+pub_groups=[('journals','Journals',['International Journals','Domestic Journals']),('conferences','Conferences',['International Conferences','International Conference Proceedings','Domestic Conferences']),('books','Books',['Books']),('patents','Patents',['International Patents','Domestic Patents'])]
 pub_page=page('publications',filter_html+''.join(block('publications',k,t,publist(names),class_='publication-section') for k,t,names in pub_groups))
 # Gallery: one captioned card per original image, not inherited row groupings.
 def gallery_grid(ss):
  return '<div class="photo-grid">'+''.join(figure(c) for s in ss for c in s['columns'] if c['image_count'])+'</div>'
-gallery_page=page('gallery',block('gallery','activities','Activities',gallery_grid(gallery[3:11]))+block('gallery','equipment','Equipment',gallery_grid(gallery[12:19]))+block('gallery','awards','Awards',gallery_grid(gallery[20:])))
+gallery_page=page('gallery',block('gallery','activities','Activities','<div class="photo-grid">'+home_activity_cards+'</div>')+block('gallery','equipment','Equipment',gallery_grid(gallery_section('[연구실 보유 기자재]')))+block('gallery','awards','Awards',gallery_grid(gallery_section('[연구실 수상 내용]'))))
 # Lectures: keep full source semester and course lines; group into clean timeline rows.
 def lecture_list(s):
  html_=col_html(s);ps=re.findall(r'<p[^>]*>(.*?)</p>',html_,re.S)
@@ -209,7 +243,7 @@ def lecture_list(s):
  return '<div class="lecture-list">'+result+'</div>'
 lecture_page=page('lectures',block('lectures','present','Present',lecture_list(lectures[3]))+block('lectures','previous','Previous',lecture_list(lectures[5])))
 # Contact: recruitment and lab rules belong exclusively in this top-level page.
-contact_location=f'''<div class="contact-layout"><article class="contact-info"><h3>국립창원대학교 지능형 실감미디어 연구실</h3><dl class="info-list"><div><dt>교수 연구실</dt><dd>국립창원대학교 국제교류원(사림아너스) 203호</dd></div><div><dt>학생 연구실</dt><dd>4호관(EON관) 201호·202호</dd></div><div><dt>주소</dt><dd>경상남도 창원시 의창구 창원대학로 20 (51140)</dd></div><div><dt>Email</dt><dd><a href="mailto:sjyu@changwon.ac.kr">sjyu@changwon.ac.kr</a></dd></div><div><dt>Tel.</dt><dd><a href="tel:+82552133098">055-213-3098</a></dd></div></dl></article><article class="location-card"><div class="campus-graphic"><img src="./{lab['logo']}" alt="국립창원대학교 지능형 실감미디어 연구실" loading="lazy"></div><div><h3>찾아오시는 길</h3><p>국립창원대학교 4호관(EON관) 및 국제교류원(사림아너스)</p><a class="button secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Changwon+National+University" target="_blank" rel="noopener noreferrer">캠퍼스 위치 보기 ↗</a></div></article></div>'''
+contact_location=f'''<div class="contact-layout"><article class="contact-info"><h3>국립창원대학교 지능형 실감미디어 연구실</h3><dl class="info-list"><div><dt>교수 연구실</dt><dd>국립창원대학교 국제교류원(사림아너스) 203호</dd></div><div><dt>학생 연구실</dt><dd>4호관(EON관) 201호·202호</dd></div><div><dt>주소</dt><dd>경상남도 창원시 의창구 창원대학로 20 (51140)</dd></div><div><dt>Email</dt><dd><a href="mailto:sjyu@changwon.ac.kr">sjyu@changwon.ac.kr</a></dd></div><div><dt>Tel.</dt><dd><a href="tel:+82552133098">055-213-3098</a></dd></div></dl></article><article class="location-card"><div class="campus-graphic">{logo("university-kor.png","국립창원대학교")}</div><div><h3>찾아오시는 길</h3><p>국립창원대학교 4호관(EON관) 및 국제교류원(사림아너스)</p><a class="button secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Changwon+National+University" target="_blank" rel="noopener noreferrer">캠퍼스 위치 보기 ↗</a></div></article></div>'''
 recruit_raw=col_html(recruitment['detail'][0]);recruit_ps=re.findall(r'<p[^>]*>(.*?)</p>',recruit_raw,re.S)
 recruit_parts=[];title='';rows=[];intro_text=''
 for p in recruit_ps:
@@ -229,14 +263,14 @@ for title,rows in recruit_parts:
    bits+='<p>'+r+'</p>'
  if items:bits+='<ul>'+''.join(items)+'</ul>'
  recruit_body+=f'<article class="recruit-panel"><h3>{esc(title)}</h3>{bits}</article>'
-recruit_body+='</div><div class="recruit-contact"><a class="button primary" href="mailto:sjyu@changwon.ac.kr">이메일 문의 ↗</a>'+col_html(recruitment['home'][1])+'</div>'
+recruit_body+='</div><div class="recruit-contact">'+col_html(recruitment['home'][1])+'</div>'
 # Home recruitment intro is preserved on Home; the Notion destination is maintained only here.
 contact_page=page('contact',block('contact','location','Contact & Location',contact_location)+block('contact','recruitment','Recruitment',recruit_body))
 all_pages=home+member_page+research_page+project_page+pub_page+gallery_page+lecture_page+contact_page
 css_version=hashlib.sha256((ROOT/'assets/css/style.css').read_bytes()).hexdigest()[:10]
 js_version=hashlib.sha256((ROOT/'assets/js/main.js').read_bytes()).hexdigest()[:10]
-header=f'''<header class="site-header"><div class="wrap header-inner"><a href="#home" class="brand"><img src="./{lab['favicon']}" alt="IMLab" width="44" height="44"><span><strong>Intelligent &amp; Immersive Media Lab.</strong><small>국립창원대학교 지능형 실감미디어 연구실</small></span></a><button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button><nav class="main-nav" aria-label="주 메뉴">{navbar()}</nav></div></header>'''
-document=f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IMLab | 지능형 실감미디어 연구실 · 국립창원대학교</title><meta name="description" content="국립창원대학교 지능형 실감미디어 연구실 | Spatial AI, Computer Vision, XR, Digital Twins, Generative AI"><meta property="og:title" content="IMLab | 지능형 실감미디어 연구실"><meta property="og:image" content="https://cwnuimlab.github.io/{lab['hero']}"><meta property="og:url" content="https://cwnuimlab.github.io/"><link rel="canonical" href="https://cwnuimlab.github.io/"><link rel="icon" href="./favicon.ico"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css"><link rel="stylesheet" href="./assets/css/style.css?v={css_version}"><script defer src="./assets/js/main.js?v={js_version}"></script></head><body><a class="skip" href="#main">본문 바로가기</a>{header}<main id="main">{all_pages}</main>{footer()}<dialog class="media-dialog"><button class="dialog-close" type="button" aria-label="닫기">×</button><div class="dialog-content"></div></dialog><button class="back-top" type="button" aria-label="맨 위로 이동" hidden>↑</button><noscript><p class="noscript">메뉴 전환을 사용하려면 JavaScript를 활성화하세요.</p><style>.page-panel[hidden]{{display:block!important}}</style></noscript></body></html>'''
+header=f'''<header class="site-header"><div class="wrap header-inner"><a href="#home" class="brand" aria-label="IMLab 홈페이지">{logo('imlab-long-dark.webp','','brand-logo-dark')}{logo('imlab-long-white.webp','','brand-logo-light')}</a><button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span></button><nav class="main-nav" aria-label="주 메뉴">{navbar()}</nav></div></header>'''
+document=f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IMLab | 지능형 실감미디어 연구실 · 국립창원대학교</title><meta name="description" content="국립창원대학교 지능형 실감미디어 연구실 | Spatial AI, Computer Vision, XR, Digital Twins, Generative AI"><meta property="og:title" content="IMLab | 지능형 실감미디어 연구실"><meta property="og:image" content="https://cwnuimlab.github.io/{lab['hero']}"><meta property="og:url" content="https://cwnuimlab.github.io/"><link rel="canonical" href="https://cwnuimlab.github.io/"><link rel="icon" href="./favicon.ico"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css"><link rel="stylesheet" href="./assets/css/style.css?v={css_version}"><script defer src="./assets/js/main.js?v={js_version}"></script></head><body data-active-page="home"><a class="skip" href="#main">본문 바로가기</a>{header}<main id="main">{all_pages}</main>{footer()}<dialog class="media-dialog"><button class="dialog-close" type="button" aria-label="닫기">×</button><div class="dialog-content"></div></dialog><button class="back-top" type="button" aria-label="맨 위로 이동" hidden>↑</button><noscript><p class="noscript">메뉴 전환을 사용하려면 JavaScript를 활성화하세요.</p><style>.page-panel[hidden]{{display:block!important}}</style></noscript></body></html>'''
 # Normalize known contact strings without altering other content.
 document=document.replace('○ sjyu@changwon.ac.kr / 055-213-3098','○ <a href="mailto:sjyu@changwon.ac.kr">sjyu@changwon.ac.kr</a> / <a href="tel:+82552133098">055-213-3098</a>')
 (ROOT/'index.html').write_text(document,encoding='utf-8')
@@ -244,7 +278,7 @@ document=document.replace('○ sjyu@changwon.ac.kr / 055-213-3098','○ <a href=
 for old,route in ALIASES.items():
  path=ROOT/old/'index.html';path.parent.mkdir(parents=True,exist_ok=True)
  target='/#'+route
- path.write_text(f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(route.split("/")[0].title())} | IMLab</title><link rel="canonical" href="https://cwnuimlab.github.io/{target[1:]}"><meta http-equiv="refresh" content="0; url={esc(target)}"></head><body><p><a href="{esc(target)}">IMLab 홈페이지에서 계속 보기</a></p></body></html>',encoding='utf-8')
+ path.write_text(f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(route.split("/")[0].title())} | IMLab</title><link rel="canonical" href="https://cwnuimlab.github.io/{target[1:]}"><meta http-equiv="refresh" content="0; url={esc(target)}"></head><body data-active-page="home"><p><a href="{esc(target)}">IMLab 홈페이지에서 계속 보기</a></p></body></html>',encoding='utf-8')
 (ROOT/'404.html').write_text('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>페이지를 찾을 수 없습니다 | IMLab</title><body><h1>페이지를 찾을 수 없습니다.</h1><a href="/#home">홈으로 돌아가기</a></body></html>',encoding='utf-8')
 (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://cwnuimlab.github.io/</loc></url></urlset>',encoding='utf-8')
 (ROOT/'.nojekyll').touch()

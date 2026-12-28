@@ -49,13 +49,15 @@
           "html": "<img src=\"@/assets/images/news/news-008-50c77ea676.png\" alt=\"2026 한국정보기술학회 하계종합학술대회\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"630\" class=\"source-img \"><p>2026 한국정보기술학회 하계종합학술대회</p>",
           "text": "2026 한국정보기술학회 하계종합학술대회",
           "image_count": 1,
-          "video_count": 0
+          "video_count": 0,
+          "activity_sort_date": "2026-06-04"
         },
         {
           "html": "<img src=\"@/assets/images/news/news-009-195f24888b.png\" alt=\"2026 한국정보기술학회 추계종합학술대회\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"630\" class=\"source-img \"><p>2026 한국정보기술학회 추계종합학술대회</p>",
           "text": "2026 한국정보기술학회 추계종합학술대회",
           "image_count": 1,
-          "video_count": 0
+          "video_count": 0,
+          "activity_sort_date": "2026-11-26"
         }
       ],
       "source": "https://sites.google.com/view/cwnu-imlab/gallery"
@@ -68,25 +70,29 @@
           "html": "<img src=\"@/assets/images/news/news-010-34d64f7f1c.jpg\" alt=\"2025 한국정보기술학회 하계종합학술대회\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"630\" class=\"source-img \"><p>2025 한국정보기술학회 하계종합학술대회</p>",
           "text": "2025 한국정보기술학회 하계종합학술대회",
           "image_count": 1,
-          "video_count": 0
+          "video_count": 0,
+          "activity_sort_date": "2025-06-12"
         },
         {
           "html": "<img src=\"@/assets/images/news/news-011-bc4e2f7320.png\" alt=\"2025 The 11th International Conference on Next Generation Computing (ICNGC)\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"631\" class=\"source-img \"><p>2025 The 11th International Conference on Next Generation Computing (ICNGC)</p>",
           "text": "2025 The 11th International Conference on Next Generation Computing (ICNGC)",
           "image_count": 1,
-          "video_count": 0
+          "video_count": 0,
+          "activity_sort_date": "2025-12-17"
         },
         {
           "html": "<img src=\"@/assets/images/news/news-012-673cdd2db0.jpg\" alt=\"2026 The 25th International Conference on Electronics, Information, and Communication (ICEIC)\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"630\" class=\"source-img \"><p>2026 The 25th International Conference on Electronics, Information, and Communication (ICEIC)</p>",
           "text": "2026 The 25th International Conference on Electronics, Information, and Communication (ICEIC)",
           "image_count": 1,
-          "video_count": 0
+          "video_count": 0,
+          "activity_sort_date": "2026-01-18"
         },
         {
           "html": "<img src=\"@/assets/images/news/news-013-869f5c322b.jpg\" alt=\"2025 한국정보기술학회 추계종합학술대회\" loading=\"lazy\" decoding=\"async\" width=\"475\" height=\"234\" class=\"source-img \"><p>2025 한국정보기술학회 추계종합학술대회</p>",
           "text": "2025 한국정보기술학회 추계종합학술대회",
           "image_count": 1,
-          "video_count": 0
+          "video_count": 0,
+          "activity_sort_date": "2025-11-27"
         }
       ],
       "source": "https://sites.google.com/view/cwnu-imlab/gallery"
@@ -99,25 +105,29 @@
           "html": "<img src=\"@/assets/images/news/news-014-06f48effda.jpg\" alt=\"2023 경남 콘텐츠 페어 참관\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"630\" class=\"source-img \"><p>2023 경남 콘텐츠 페어 참관</p>",
           "text": "2023 경남 콘텐츠 페어 참관",
           "image_count": 1,
-          "video_count": 0
+          "video_count": 0,
+          "activity_sort_date": "2023-11-26"
         },
         {
           "html": "<img src=\"@/assets/images/news/news-015-ec3ffd2855.jpg\" alt=\"2023 한국정보기술학회 추계종합학술대회\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"630\" class=\"source-img \"><p>2023 한국정보기술학회 추계종합학술대회 </p>",
           "text": "2023 한국정보기술학회 추계종합학술대회",
           "image_count": 1,
-          "video_count": 0
+          "video_count": 0,
+          "activity_sort_date": "2023-11-23"
         },
         {
-          "html": "<img src=\"@/assets/images/news/news-016-cc10721e6f.jpg\" alt=\"2024 International Conference on Consumer Electronics (ICCE)\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"631\" class=\"source-img \"><p>2024 International Conference on Consumer Electronics (ICCE)</p>",
-          "text": "2024 International Conference on Consumer Electronics (ICCE)",
+          "html": "<img src=\"@/assets/images/news/news-016-cc10721e6f.jpg\" alt=\"2024 International Conference on Consumer Electronics (ICCE) Asia\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"631\" class=\"source-img \"><p>2024 International Conference on Consumer Electronics (ICCE) Asia</p>",
+          "text": "2024 International Conference on Consumer Electronics (ICCE) Asia",
           "image_count": 1,
-          "video_count": 0
+          "video_count": 0,
+          "activity_sort_date": "2024-11-03"
         },
         {
           "html": "<img src=\"@/assets/images/news/news-017-1b8c21f5cd.jpg\" alt=\"2024 한국정보기술학회 추계종합학술대회\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"630\" class=\"source-img \"><p>2024 한국정보기술학회 추계종합학술대회 </p>",
           "text": "2024 한국정보기술학회 추계종합학술대회",
           "image_count": 1,
-          "video_count": 0
+          "video_count": 0,
+          "activity_sort_date": "2024-11-21"
         }
       ],
       "source": "https://sites.google.com/view/cwnu-imlab/gallery"
@@ -130,25 +140,29 @@
           "html": "<img src=\"@/assets/images/news/news-018-ca477d01df.jpg\" alt=\"2022 한국정보기술학회 추계종합학술대회\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"630\" class=\"source-img \"><p>2022 한국정보기술학회 추계종합학술대회 </p>",
           "text": "2022 한국정보기술학회 추계종합학술대회",
           "image_count": 1,
-          "video_count": 0
+          "video_count": 0,
+          "activity_sort_date": "2022-12"
         },
         {
           "html": "<img src=\"@/assets/images/news/news-019-ad8c0f54cd.jpg\" alt=\"2023 International Conference on Electronics, Information, and Communication (ICEIC)\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"631\" class=\"source-img \"><p>2023 International Conference on Electronics, Information, and Communication (ICEIC)</p>",
           "text": "2023 International Conference on Electronics, Information, and Communication (ICEIC)",
           "image_count": 1,
-          "video_count": 0
+          "video_count": 0,
+          "activity_sort_date": "2023-02"
         },
         {
           "html": "<img src=\"@/assets/images/news/news-020-db3fac82a0.png\" alt=\"2023 한국정보기술학회 하계종합학술대회\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"630\" class=\"source-img \"><p>2023 한국정보기술학회 하계종합학술대회 </p>",
           "text": "2023 한국정보기술학회 하계종합학술대회",
           "image_count": 1,
-          "video_count": 0
+          "video_count": 0,
+          "activity_sort_date": "2023-06-01"
         },
         {
           "html": "<img src=\"@/assets/images/news/news-021-6c6739a280.jpg\" alt=\"2023 K-ICT week in Busan 참관\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"630\" class=\"source-img \"><p>2023 K-ICT week in Busan 참관</p>",
           "text": "2023 K-ICT week in Busan 참관",
           "image_count": 1,
-          "video_count": 0
+          "video_count": 0,
+          "activity_sort_date": "2023-09-06"
         }
       ],
       "source": "https://sites.google.com/view/cwnu-imlab/gallery"
@@ -161,25 +175,29 @@
           "html": "<img src=\"@/assets/images/news/news-022-c8f16755ae.jpg\" alt=\"2021 한국정보기술학회 하계종합학술대회\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"635\" class=\"source-img \"><p>2021 한국정보기술학회 하계종합학술대회 </p>",
           "text": "2021 한국정보기술학회 하계종합학술대회",
           "image_count": 1,
-          "video_count": 0
+          "video_count": 0,
+          "activity_sort_date": "2021-06"
         },
         {
           "html": "<img src=\"@/assets/images/news/news-023-80856bce0b.jpg\" alt=\"2022 한국군사과학기술학회\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"611\" class=\"source-img \"><p>2022  한국군사과학기술학회</p>",
           "text": "2022 한국군사과학기술학회",
           "image_count": 1,
-          "video_count": 0
+          "video_count": 0,
+          "activity_sort_date": "2022-06-09"
         },
         {
           "html": "<img src=\"@/assets/images/news/news-024-3552f66e81.jpg\" alt=\"2022 2월 학위수여식\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"635\" class=\"source-img \"><p>2022 2월 학위수여식 </p>",
           "text": "2022 2월 학위수여식",
           "image_count": 1,
-          "video_count": 0
+          "video_count": 0,
+          "activity_sort_date": "2022-02"
         },
         {
           "html": "<img src=\"@/assets/images/news/news-025-17bdc73aa3.jpg\" alt=\"2022 부천 비욘드리얼리티 참관\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"630\" class=\"source-img \"><p>2022 부천 비욘드리얼리티 참관</p>",
           "text": "2022 부천 비욘드리얼리티 참관",
           "image_count": 1,
-          "video_count": 0
+          "video_count": 0,
+          "activity_sort_date": "2022-07"
         }
       ],
       "source": "https://sites.google.com/view/cwnu-imlab/gallery"
@@ -192,25 +210,29 @@
           "html": "<img src=\"@/assets/images/news/news-026-6472c63152.jpg\" alt=\"2020 International Conference on Convergence Technology (ICCT)\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"580\" class=\"source-img \"><p>2020 International Conference on Convergence Technology (ICCT)</p>",
           "text": "2020 International Conference on Convergence Technology (ICCT)",
           "image_count": 1,
-          "video_count": 0
+          "video_count": 0,
+          "activity_sort_date": "2020-07-08"
         },
         {
           "html": "<img src=\"@/assets/images/news/news-027-2b8bfeb2a7.jpg\" alt=\"2020 하계 제주워크샵\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"586\" class=\"source-img \"><p>2020 하계 제주워크샵</p><p>(w Digital Human Lab.)</p>",
           "text": "2020 하계 제주워크샵(w Digital Human Lab.)",
           "image_count": 1,
-          "video_count": 0
+          "video_count": 0,
+          "activity_sort_date": "2020-07"
         },
         {
           "html": "<img src=\"@/assets/images/news/news-028-b8432fd1c7.jpg\" alt=\"2020 DDP 팀랩 전시 참관\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"587\" class=\"source-img \"><p>2020 DDP 팀랩 전시 참관</p>",
           "text": "2020 DDP 팀랩 전시 참관",
           "image_count": 1,
-          "video_count": 0
+          "video_count": 0,
+          "activity_sort_date": "2020-09"
         },
         {
           "html": "<img src=\"@/assets/images/news/news-029-3736399492.jpg\" alt=\"2020 앰비규어스 댄스컴퍼니 바디콘서트공연 참관\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"580\" class=\"source-img \"><p>2020 앰비규어스 댄스컴퍼니 바디콘서트공연 참관</p>",
           "text": "2020 앰비규어스 댄스컴퍼니 바디콘서트공연 참관",
           "image_count": 1,
-          "video_count": 0
+          "video_count": 0,
+          "activity_sort_date": "2020-10"
         }
       ],
       "source": "https://sites.google.com/view/cwnu-imlab/gallery"
@@ -223,7 +245,8 @@
           "html": "<img src=\"@/assets/images/news/news-030-a6ceb86658.jpg\" alt=\"IMLab 원본 이미지\" loading=\"lazy\" decoding=\"async\" width=\"1280\" height=\"187\" class=\"source-img \">",
           "text": "",
           "image_count": 1,
-          "video_count": 0
+          "video_count": 0,
+          "hidden_from_activities": true
         }
       ],
       "source": "https://sites.google.com/view/cwnu-imlab/gallery"
@@ -236,7 +259,8 @@
           "html": "<img src=\"@/assets/images/gallery/gallery-031-03008e5b8e.jpg\" alt=\"IMLab 원본 이미지\" loading=\"lazy\" decoding=\"async\" width=\"1265\" height=\"193\" class=\"source-img \">",
           "text": "",
           "image_count": 1,
-          "video_count": 0
+          "video_count": 0,
+          "hidden_from_activities": true
         }
       ],
       "source": "https://sites.google.com/view/cwnu-imlab/gallery"

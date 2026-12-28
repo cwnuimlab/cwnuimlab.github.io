@@ -44,6 +44,7 @@
   }
   function updateScroll(){
     frame=0;
+    document.body.classList.toggle("home-scrolled",active==="home"&&scrollY>16);
     const back=document.querySelector(".back-top");if(back)back.hidden=scrollY<500;
     const panel=document.querySelector('[data-page="'+active+'"]');
     if(!panel||active==="home")return;
@@ -76,7 +77,7 @@
       const yes=a.dataset.mainNav===page;
       a.classList.toggle("active",yes);if(yes)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
     }
-    active=page;currentRoute=page+(section?"/"+section:"");
+    active=page;document.body.dataset.activePage=page;document.body.classList.toggle("home-scrolled",page==="home"&&scrollY>16);currentRoute=page+(section?"/"+section:"");
     document.title=(page==="home"?"IMLab":panel.getAttribute("aria-label")+" | IMLab")+" · 국립창원대학교";
     closeMenu();
     if(switched&&!reduce.matches){panel.classList.remove("enter");void panel.offsetWidth;panel.classList.add("enter")}
@@ -128,6 +129,43 @@
   topics?.addEventListener("focusin",()=>topicHover=true);
   topics?.addEventListener("focusout",e=>{if(!topics.contains(e.relatedTarget))topicHover=false});
   setInterval(()=>{if(active==="home"&&topics&&!topicTouched&&!topicHover&&!document.hidden&&!reduce.matches){const r=topics.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)chooseTopic(topicIndex+1)}},7500);
+  // Scroll the same chronological activities as Gallery; pause while reading or interacting.
+  const carousel=document.querySelector(".activity-carousel"),track=carousel?.querySelector(".carousel-track");
+  if(carousel&&track){
+    const toggle=carousel.querySelector("[data-carousel-toggle]");
+    let paused=reduce.matches,hover=false,focus=false,lastMove=0;
+    function setPaused(value){
+      paused=value;toggle.setAttribute("aria-pressed",String(paused));
+      toggle.setAttribute("aria-label",paused?"자동 스크롤 시작":"자동 스크롤 일시 정지");
+      toggle.querySelector("span").textContent=paused?"▶":"Ⅱ";
+    }
+    function move(direction){
+      const card=track.querySelector(".photo-card");
+      if(!card)return;
+      const max=Math.max(0,track.scrollWidth-track.clientWidth);
+      if(max<=1)return;
+      const delta=card.getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap);
+      const current=track.scrollLeft;
+      const wrap=direction>0&&current>=max-3||direction<0&&current<=3;
+      const next=wrap?(direction>0?0:max):Math.min(max,Math.max(0,current+direction*delta));
+      track.scrollTo({left:next,behavior:wrap?"instant":behavior()});lastMove=Date.now();
+    }
+    setPaused(paused);
+    toggle.addEventListener("click",()=>{setPaused(!paused);lastMove=Date.now()});
+    carousel.querySelector("[data-carousel-prev]").addEventListener("click",()=>move(-1));
+    carousel.querySelector("[data-carousel-next]").addEventListener("click",()=>move(1));
+    carousel.addEventListener("pointerenter",()=>hover=true);
+    carousel.addEventListener("pointerleave",()=>hover=false);
+    carousel.addEventListener("focusin",()=>focus=true);
+    carousel.addEventListener("focusout",e=>{if(!carousel.contains(e.relatedTarget))focus=false});
+    track.addEventListener("keydown",e=>{if(e.target===track&&["ArrowLeft","ArrowRight"].includes(e.key)){e.preventDefault();move(e.key==="ArrowRight"?1:-1)}});
+    track.addEventListener("pointerdown",()=>{lastMove=Date.now()},{passive:true});
+    reduce.addEventListener("change",e=>setPaused(e.matches));
+    setInterval(()=>{
+      const r=track.getBoundingClientRect();
+      if(active==="home"&&!paused&&!hover&&!focus&&!document.hidden&&!dialog.open&&Date.now()-lastMove>2800&&r.top<innerHeight&&r.bottom>0)move(1);
+    },4200);
+  }
   // Photos and videos use one accessible dialog, with no autoplaying third-party frames before a click.
   const dialog=document.querySelector(".media-dialog"),content=dialog.querySelector(".dialog-content");
   let trigger=null;

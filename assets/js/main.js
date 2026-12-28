@@ -2,6 +2,18 @@
 (()=>{
   const panels=[...document.querySelectorAll("[data-page]")], routes=new Set(panels.map(p=>p.dataset.page));
   const header=document.querySelector(".site-header"), nav=document.querySelector(".main-nav"), menu=document.querySelector(".menu-toggle");
+  // One sitewide theme preference, restored before rendering by the small head script.
+  const themeToggle=document.querySelector(".theme-toggle"),root=document.documentElement;
+  function setTheme(theme,save=false){
+    const selected=theme==="light"?"light":"dark";
+    root.dataset.theme=selected;
+    const action=selected==="dark"?"라이트 모드로 전환":"다크 모드로 전환";
+    if(themeToggle){themeToggle.setAttribute("aria-label",action);themeToggle.title=action}
+    if(save){try{localStorage.setItem("imlab-theme",selected)}catch{}}
+  }
+  setTheme(root.dataset.theme);
+  themeToggle?.addEventListener("click",()=>setTheme(root.dataset.theme==="dark"?"light":"dark",true));
+  addEventListener("storage",event=>{if(event.key==="imlab-theme")setTheme(event.newValue)});
   const reduce=matchMedia("(prefers-reduced-motion: reduce)");
   let active=document.body.dataset.activePage||"home", currentRoute="", frame=0, routeTimer=0;
   history.scrollRestoration="manual";

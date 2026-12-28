@@ -34,3 +34,8 @@ python -m http.server 8000
 - Home 연구실 소개는 기존 대표 이미지를 처음부터 전체 너비 배경으로 사용하여 상단 메인 배경에서 자연스럽게 이어지며, 이미지 확대나 스크롤 고정 없이 일반 스크롤로 표시된다. Research Overview는 기존 연구 이미지 3개를 배경으로 사용하며 탭, 키보드, 좌우 드래그로 전환한다. 과도한 모션을 줄이기 위해 모션 축소 설정을 존중하며 연구 소개의 자동 전환은 수동 탐색으로 변경한다. Lab News & Activities의 자동 스크롤은 그대로 유지한다.
 - `data/professor-awards.json`: 개인 명의 수상 및 공식 수상자 명기가 확인된 실적, 날짜(공식 발표일은 별도 표시), 수여 기관과 출처. Professor의 Awards 표는 연도·수상 명칭·수여 기관을 최신순으로 생성한다. 기업·학생팀·공동 수상 원본은 Gallery 자료에 유지한다.
 - Undergraduate 작품 캡션은 `data/members.json`에서 수정한다. 영상 없는 기록도 같은 작품 그리드의 텍스트 카드로 생성한다.
+
+### Color themes
+- The default theme is Deep Navy. The sun/moon button in the common header switches between the dark palette and the original light palette.
+- Theme selection is saved in the browser's local storage and restored before rendering on later visits, including direct URLs. Existing photos and color logos retain their original appearance; the white university logo is used for the dark campus panel.
+- Dark palette: main #0B1524, section #111F31, card #16263A/#1B2C40, text #F1F5F9, cyan accents. Research flow diagrams have their own accessible tinted palettes.

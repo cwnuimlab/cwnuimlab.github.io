@@ -473,17 +473,18 @@ body[data-active-page="home"] .theme-toggle:hover{background:#ffffff20;border-co
 }
 @media(prefers-reduced-motion:reduce){.brand .lab-brand-text strong,.brand .lab-brand-text small,.nav-link,.nav-expand{transition:none}}
 
-/* The horizontal feedback/support lane is one complete interactive button.
-   Its label, title, whitespace and padding share a single pointer/focus target. */
-.research-flow-feedback{width:100%;min-height:58px;text-align:left;grid-template-columns:minmax(0,auto) minmax(0,1fr);padding:12px 14px;gap:12px;cursor:pointer;color:var(--rf-ink);transition:background .18s,border-color .18s,color .18s,box-shadow .18s}
-.research-flow-feedback .feedback-label{color:inherit;pointer-events:none}
-.feedback-title{display:block;min-width:0;font-size:.85rem;font-weight:690;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere;text-align:center;pointer-events:none}
-.research-flow-feedback:hover,.research-flow-feedback:focus-visible{border-color:var(--rf-tone);background:var(--rf-soft);color:var(--rf-ink)}
-.research-flow-feedback.is-node-active,.research-flow-feedback.is-node-active.is-path-active{background:var(--rf-tone);border-color:var(--rf-tone);border-style:solid;color:#fff;box-shadow:0 4px 12px #172e4923}
-:root[data-theme="dark"] .research-flow-feedback:hover,:root[data-theme="dark"] .research-flow-feedback:focus-visible{background:var(--rf-soft);color:var(--rf-ink);border-color:var(--rf-tone)}
-:root[data-theme="dark"] .research-flow-feedback.is-node-active,:root[data-theme="dark"] .research-flow-feedback.is-node-active.is-path-active{background:var(--rf-active);border-color:var(--rf-tone);color:#fff}
+/* Preserve the original dashed frame, left label, and right-hand inner card.
+   The complete frame remains the only interactive hit target. */
+.research-flow-feedback{width:100%;text-align:left;grid-template-columns:auto minmax(0,1fr);padding:10px;gap:10px;cursor:pointer;color:var(--rf-ink);border-style:dashed;transition:background .18s,border-color .18s,box-shadow .18s}
+.research-flow-feedback .feedback-label{pointer-events:none}
+.feedback-title{min-width:0;min-height:38px;display:grid;place-items:center;text-align:center;border:1px solid var(--rf-line);border-radius:9px;background:#fff;color:#30495d;padding:10px 8px;font-size:.82rem;font-weight:680;line-height:1.42;word-break:keep-all;overflow-wrap:anywhere;pointer-events:none;transition:background .18s,border-color .18s,color .18s}
+.research-flow-feedback:hover,.research-flow-feedback:focus-visible,.research-flow-feedback.is-node-active,.research-flow-feedback.is-node-active.is-path-active{background:#fff;border-color:var(--rf-tone);border-style:dashed;color:var(--rf-ink)}
+.research-flow-feedback:hover .feedback-title,.research-flow-feedback:focus-visible .feedback-title,.research-flow-feedback.is-node-active .feedback-title{background:var(--rf-tone);border-color:var(--rf-tone);color:#fff}
+:root[data-theme="dark"] .research-flow-feedback .feedback-title{background:var(--card-raised);color:var(--body-copy)}
+:root[data-theme="dark"] .research-flow-feedback:hover,:root[data-theme="dark"] .research-flow-feedback:focus-visible,:root[data-theme="dark"] .research-flow-feedback.is-node-active,:root[data-theme="dark"] .research-flow-feedback.is-node-active.is-path-active{background:var(--rf-soft);border-color:var(--rf-tone);border-style:dashed;color:var(--rf-ink)}
+:root[data-theme="dark"] .research-flow-feedback:hover .feedback-title,:root[data-theme="dark"] .research-flow-feedback:focus-visible .feedback-title,:root[data-theme="dark"] .research-flow-feedback.is-node-active .feedback-title{background:var(--rf-active);border-color:var(--rf-tone);color:#fff}
 .flow-detail-body{display:grid;min-width:0}
 .flow-detail-current,.flow-detail-sizer{grid-area:1/1;min-width:0}
 .flow-detail-sizer{display:grid;visibility:hidden;pointer-events:none;user-select:none}
 .flow-detail-sizer>div{grid-area:1/1;min-width:0}
-@media(max-width:640px){.research-flow-feedback{grid-template-columns:1fr;gap:5px;padding:10px}.feedback-title{text-align:left}}
+@media(max-width:640px){.research-flow-feedback{grid-template-columns:1fr;gap:5px;padding:10px}.feedback-title{padding:8px 4px}}

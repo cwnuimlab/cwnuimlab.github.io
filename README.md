@@ -42,3 +42,4 @@ python -m http.server 8000
 - Navigation uses a transparent header at the top of Home; once scrolled or on an inner page, the current theme uses an 88%-opaque matching background with backdrop blur. The secondary navigation shares this glass treatment. Light mode changes the scrolled Home header's wordmark, navigation and controls back to dark text.
 - Alumni 강인주 프로필에는 원본을 보존하고 별도 보정본 `members-inju-gang-retouched.jpg`를 참조한다. 중앙 배치, 화이트밸런스, 흰 배경과 옷감 반짝임을 보정한 이미지이다.
 - Alumni 김형진의 흰 티셔츠는 흰 배경과 구분되는 무지 차콜 맨투맨으로 보정하여 별도 `members-hyeongjin-kim-retouched.jpg`를 참조한다. 원본 이미지 보존.
+- Research flow feedback/support lanes are a single full-width button: hover, focus, click and keyboard operate across the whole box. The details panel reserves the maximum description height to prevent layout jumps during selection.

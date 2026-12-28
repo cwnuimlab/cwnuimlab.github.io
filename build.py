@@ -266,14 +266,17 @@ def research_flow(field):
   rows.append(f'<div class="research-flow-row{" is-path-active" if i==0 else ""}" data-flow-path="{esc(topic)}">'+ '<span class="research-flow-edge" aria-hidden="true"></span>'.join(nodes)+'</div>')
  headers=''.join(f'<span>{esc(c)}</span>' for c in flow['columns'])
  fb=flow['feedback']
+ # Reserve the maximum height of all selectable descriptions so pointer hover
+ # cannot move its own hit target as the description changes.
+ detail_sizes=''.join(f'<div><strong>{esc(title)}</strong><p>{esc(desc)}</p></div>' for title,desc in [*(node for lane in flow['lanes'] for node in lane['nodes']), (fb['title'],fb['desc'])])
  return f'''<div class="research-framework research-reveal" data-research-flow>
   <div class="framework-head"><h4>기술 흐름도</h4><span>단계를 선택하여 자세히 보기</span></div>
   <div class="research-flow-columns" aria-hidden="true">{headers}</div>
   <div class="research-flow-network">{''.join(rows)}</div>
-  <div class="research-flow-feedback" data-flow-path="{esc(fb['topic'])}">
-   <span class="feedback-label">{esc(fb['label'])}</span><button type="button" class="research-flow-node feedback-node" data-flow-node data-flow-topic="{esc(fb['topic'])}" data-flow-title="{esc(fb['title'])}" data-flow-detail="{esc(fb['desc'])}" aria-pressed="false" aria-controls="{esc(fid)}-flow-detail"><span>{esc(fb['title'])}</span></button></div>
+  <button type="button" class="research-flow-feedback" data-flow-path="{esc(fb['topic'])}" data-flow-node data-flow-topic="{esc(fb['topic'])}" data-flow-title="{esc(fb['title'])}" data-flow-detail="{esc(fb['desc'])}" aria-pressed="false" aria-controls="{esc(fid)}-flow-detail">
+   <span class="feedback-label">{esc(fb['label'])}</span><span class="feedback-title">{esc(fb['title'])}</span></button>
   <div id="{esc(fid)}-flow-detail" class="research-flow-detail">
-   <div aria-live="polite"><strong data-flow-detail-title>{esc(first_node[0])}</strong><p data-flow-detail-copy>{esc(first_node[1])}</p></div>
+   <div class="flow-detail-body"><div class="flow-detail-current" aria-live="polite"><strong data-flow-detail-title>{esc(first_node[0])}</strong><p data-flow-detail-copy>{esc(first_node[1])}</p></div><div class="flow-detail-sizer" aria-hidden="true">{detail_sizes}</div></div>
    <a class="research-flow-detail-link" data-flow-detail-link href="/research/{esc(fid)}#research-topic-{esc(first['topic'])}">세부 연구 보기 <span aria-hidden="true">↓</span></a>
   </div>
  </div>'''

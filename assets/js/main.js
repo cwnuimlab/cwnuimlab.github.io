@@ -3,13 +3,32 @@
   const panels=[...document.querySelectorAll("[data-page]")], routes=new Set(panels.map(p=>p.dataset.page));
   const header=document.querySelector(".site-header"), nav=document.querySelector(".main-nav"), menu=document.querySelector(".menu-toggle");
   const reduce=matchMedia("(prefers-reduced-motion: reduce)");
-  let active="home", currentRoute="", frame=0, routeTimer=0;
+  let active=document.body.dataset.activePage||"home", currentRoute="", frame=0, routeTimer=0;
   history.scrollRestoration="manual";
   const behavior=()=>reduce.matches?"auto":"smooth";
-  const getRoute=(hash=location.hash)=>{
-    const [p,section]=hash.replace(/^#/,"").split("/");
-    return routes.has(p)?{page:p,section:section||""}:{page:"home",section:""};
+  const aliases={"members/professors":"members/professor","members/members":"members/current","news":"gallery/activities","recruitment":"contact/recruitment"};
+  const routeFrom=value=>{
+    const key=value.replace(/^[/#]+/,"").replace(/(?:^|\/)index\.html$/,"").replace(/\/+$/,"");
+    const canonical=aliases[key]||key||"home";
+    const parts=canonical.split("/");
+    if(parts.length>2||!routes.has(parts[0]))return null;
+    const [page,section=""]=parts;
+    const panel=panels.find(p=>p.dataset.page===page);
+    if(section&&![...panel.querySelectorAll("[data-section]")].some(x=>x.dataset.section===section))return null;
+    return {page,section};
   };
+  const getRoute=()=> (location.hash&&location.hash!=="#"&&routeFrom(location.hash))||routeFrom(location.pathname)||{page:"home",section:""};
+  const routePath=r=>"/"+r.page+(r.section?"/"+r.section:"");
+  function cleanQuery(){
+    const query=new URLSearchParams(location.search);
+    for(const key of [...query.keys()])if(/^utm_/i.test(key))query.delete(key);
+    return query.size?"?"+query.toString():"";
+  }
+  function normalize(r){
+    const hash=location.hash&&!routeFrom(location.hash)?location.hash:"";
+    const dest=routePath(r)+cleanQuery()+hash;
+    if(location.pathname+location.search+location.hash!==dest)history.replaceState(null,"",dest);
+  }
   function closeMenu(){
     nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-label","메뉴 열기");
     document.querySelectorAll(".nav-item.open").forEach(n=>n.classList.remove("open"));
@@ -79,6 +98,9 @@
     }
     active=page;document.body.dataset.activePage=page;document.body.classList.toggle("home-scrolled",page==="home"&&scrollY>16);currentRoute=page+(section?"/"+section:"");
     document.title=(page==="home"?"IMLab":panel.getAttribute("aria-label")+" | IMLab")+" · 국립창원대학교";
+    const canonical="https://cwnuimlab.github.io/"+page;
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href",canonical);
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content",canonical);
     closeMenu();
     if(switched&&!reduce.matches){panel.classList.remove("enter");void panel.offsetWidth;panel.classList.add("enter")}
     if(revealObserver)panel.querySelectorAll(".home-section:not(.appeared),.content-section:not(.appeared)").forEach(x=>revealObserver.observe(x));
@@ -88,23 +110,33 @@
     requestAnimationFrame(()=>jump(panel,section,smooth&&!switched));
     if(document.querySelector(".media-dialog")?.open)document.querySelector(".media-dialog").close();
   }
-  function navigate(hash){
-    const r=getRoute(hash);
-    const dest="#"+r.page+(r.section?"/"+r.section:"");
-    if(location.hash!==dest)history.pushState(null,"",dest);
+  function navigate(r){
+    const dest=routePath(r);
+    if(location.pathname+location.search+location.hash!==dest)history.pushState(null,"",dest);
     show(r,true);
   }
   document.addEventListener("click",e=>{
-    const a=e.target.closest('a[href^="#"]');if(!a)return;
+    const a=e.target.closest("a[href]");if(!a)return;
+    if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.hasAttribute("download")||(a.target&&a.target!=="_self"))return;
     const href=a.getAttribute("href");
-    if(!routes.has(href.slice(1).split("/")[0]))return;
-    if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    if(href==="#main")return;
+    let r=null;
+    if(href.startsWith("#"))r=routeFrom(href);
+    else if(href.startsWith("/")&&!href.startsWith("//")){
+      const target=new URL(href,location.href);
+      r=routeFrom(target.pathname);
+    }
+    if(!r)return;
     e.preventDefault();
     const n=a.closest(".nav-item");if(n)n.classList.add("dismissed");
-    navigate(href);
+    navigate(r);
   });
-  addEventListener("hashchange",()=>{const r=getRoute();if(r.page+(r.section?"/"+r.section:"")!==currentRoute)show(r,false)});
-  addEventListener("popstate",()=>{const r=getRoute();if(r.page+(r.section?"/"+r.section:"")!==currentRoute)show(r,false)});
+  function restoreRoute(){
+    const r=getRoute();normalize(r);
+    if(r.page+(r.section?"/"+r.section:"")!==currentRoute)show(r,false);
+  }
+  addEventListener("hashchange",restoreRoute);
+  addEventListener("popstate",restoreRoute);
   // Research field showcase: click, keyboard navigation, and polite auto rotation.
   const topicTabs=[...document.querySelectorAll("[data-topic]")],topicPanels=[...document.querySelectorAll("[role=tabpanel]")];
   let topicIndex=0,topicTouched=false,topicHover=false;
@@ -199,5 +231,5 @@
   }
   if(search&&year){search.addEventListener("input",filter);year.addEventListener("change",filter);filter()}
   // Deep links from the old URLs and address-bar hashes open the correct parent page.
-  show(getRoute(),false);
+  const initialRoute=getRoute();normalize(initialRoute);show(initialRoute,false);
 })();

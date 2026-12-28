@@ -31,7 +31,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .intro-grid{display:grid;grid-template-columns:1fr 1.03fr;align-items:center;gap:48px}.intro-copy h2{max-width:470px;margin-bottom:19px;font-size:clamp(1.7rem,3vw,2.28rem);word-break:keep-all}.intro-copy p{line-height:1.8;color:#41586a;word-break:keep-all}.intro-copy br{display:none}.intro-visual{width:100%;border-radius:var(--radius);border:1px solid var(--border);background:#eff5f9;object-fit:contain;box-shadow:var(--shadow)}
 .topics{display:grid;grid-template-columns:minmax(280px,.75fr) 1.5fr;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:white;box-shadow:var(--shadow)}.topic-tabs{display:flex;flex-direction:column;padding:14px;gap:7px}.topic-tab{display:flex;justify-content:space-between;align-items:center;gap:12px;background:white;color:var(--ink);border:1px solid transparent;border-radius:9px;text-align:left;padding:19px 16px;font-size:1.06rem;font-weight:680;line-height:1.4;min-height:84px;transition:background .18s,border-color .18s}.topic-tab[aria-selected=true]{background:#e9f4fa;border-color:#c6dfed;color:#105b85}.topic-tab:hover{background:#f3f8fb}.topic-arrow{font-size:1.3rem;color:#2287b1}.topic-panel{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:22px;border-left:1px solid var(--border);padding:18px;min-width:0}.topic-panel img{aspect-ratio:16/9;border-radius:9px;object-fit:contain;background:#f1f6f8}.topic-copy h3{font-size:1.25rem;margin-bottom:8px;line-height:1.35}.topic-copy p{color:var(--muted);font-size:.97rem;word-break:keep-all}.section-actions{margin-top:20px}
 .recent-list{border-top:1px solid var(--border)}.recent-paper{display:grid;grid-template-columns:140px minmax(0,1fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--border);line-height:1.7}.paper-source{display:flex;flex-direction:column;gap:4px;align-items:flex-start}.paper-source strong{font-size:1.25rem;color:var(--blue-dark);font-variant-numeric:tabular-nums}.paper-source span{font-size:.9rem;color:var(--muted)}.recent-paper a{font-size:1.06rem;font-weight:700;line-height:1.5}.recent-paper u{text-decoration:none}.recent-paper a:hover{text-decoration:underline}
-.home-contact{display:grid;grid-template-columns:1fr 1.28fr;gap:30px;align-items:stretch}.home-contact>div{padding:26px 28px;background:#f6f9fc;border:1px solid var(--border);border-radius:var(--radius)}.home-contact h2{font-size:1.6rem;margin-bottom:14px}.home-contact p{color:#496176;word-break:keep-all}.home-contact br{display:none}.home-contact .recruit-highlight{background:#eaf5fa}
+.home-contact{display:grid;grid-template-columns:1fr 1.28fr;gap:30px;align-items:stretch}.home-contact>div{padding:26px 28px;background:#f6f9fc;border:1px solid var(--border);border-radius:var(--radius)}.home-contact h2{font-size:1.6rem;margin-bottom:14px}.home-contact p{color:#496176;word-break:keep-all}.home-contact br{display:none}.home-contact .recruit-highlight{background:#f6f9fc}
 .page-head{background:linear-gradient(115deg,#f5f9fc 10%,#ecf6fb 100%);padding:53px 0 40px;border-bottom:1px solid var(--border)}
 .page-head h1{font-size:clamp(2.5rem,4.3vw,3.5rem);font-weight:820;letter-spacing:-.045em}.page-head p{margin:10px 0 0;color:var(--muted);font-size:1.04rem}
 .section-navigation{position:sticky;top:var(--nav);z-index:30;background:#fffefdf5;backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
@@ -107,8 +107,7 @@ body[data-active-page="home"] .site-header .nav-dropdown a:focus-visible{backgro
 /* Original transparent brand artwork, with no artificial white tile or padding. */
 .footer-brand{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;margin:0 0 20px}
 .footer-brand img{height:auto;max-width:100%;object-fit:contain;background:none;border-radius:0;padding:0}
-.footer-brand .footer-lab-logo{width:258px}
-.footer-brand .footer-university-logo{width:190px}
+.footer-brand .footer-lab-logo,.footer-brand .footer-university-logo{height:64px;width:auto;max-width:100%;object-fit:contain}
 @media(max-width:970px){
   .brand img{width:clamp(190px,38vw,300px)}
   body[data-active-page="home"] .main-nav{background:#102d43f7;border-bottom-color:#ffffff26}
@@ -125,7 +124,11 @@ body[data-active-page="home"] .site-header .nav-dropdown a:focus-visible{backgro
   .recent-paper{grid-template-columns:1fr;gap:6px}
   .carousel-track{grid-auto-columns:calc((100% - 12px)/2);gap:12px}
   .carousel-track .photo-card figcaption{padding:9px 10px;font-size:.84rem}
-  .footer-brand .footer-lab-logo{width:230px}
-  .footer-brand .footer-university-logo{width:170px}
+  .footer-brand .footer-lab-logo,.footer-brand .footer-university-logo{height:56px;width:auto;max-width:100%}
 }
 @media(prefers-reduced-motion:reduce){.site-header,.carousel-button{transition:none}}
+
+/* Text-only undergraduate projects stay below the thumbnail grid. */
+.undergraduate-text-list{margin:22px 0 0;padding:14px 0 0 1.3em;border-top:1px solid var(--border);color:#40586b;line-height:1.65}
+.undergraduate-text-list li{padding:4px 0}
+.portrait img[src$="members-122-75c6c7f119.jpg"]{transform:scale(1.16);transform-origin:50% 12%}

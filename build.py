@@ -14,7 +14,7 @@ ROUTES={
  'members':('Members','교수 및 연구실 구성원',[('professor','Professor'),('current','Current Members'),('alumni','Alumni'),('undergraduate','Undergraduate')]),
  'research':('Research','핵심 연구 분야와 연구 데모',[('interests','Research Interests'),('demos','Research Demos')]),
  'projects':('Projects','연구개발 및 비연구개발 과제',[('rd','R&D Projects'),('non-rd','Non-R&D Projects')]),
- 'publications':('Publications','논문, 학술대회, 저서 및 지식재산권',[('journals','Journals'),('conferences','Conferences'),('books','Books'),('patents','Intellectual Property')]),
+ 'publications':('Publications','논문, 학술대회, 저서 및 지식재산권',[('journals','Journals'),('conferences','Conferences'),('books','Books'),('patents','Patents')]),
  'gallery':('Gallery','연구실 활동, 보유 기자재 및 수상',[('activities','Activities'),('equipment','Equipment'),('awards','Awards')]),
  'lectures':('Lectures','강의 및 교육 활동',[('present','Present'),('previous','Previous')]),
  'contact':('Contact','연구실 위치, 연락처 및 연구생 모집',[('location','Contact & Location'),('recruitment','Recruitment')])
@@ -51,7 +51,7 @@ def logo(name,alt,cls=''):
  return f'<img class="{cls}" src="./assets/images/logos/{name}" alt="{esc(alt)}">'
 def footer():
  n=''.join(f'<a href="#{k}">{v[0]}</a>' for k,v in ROUTES.items())
- return f'''<footer class="site-footer"><div class="wrap footer-grid"><div><div class="footer-brand">{logo('imlab-short-white.webp','지능형 실감미디어 연구실','footer-lab-logo')}{logo('university-kor-white.webp','국립창원대학교','footer-university-logo')}</div><p>교수 연구실: 국제교류원(사림아너스) 203호<br>학생 연구실: 4호관(EON관) 201호·202호</p><p><a href="mailto:sjyu@changwon.ac.kr">sjyu@changwon.ac.kr</a> · <a href="tel:+82552133098">055-213-3098</a></p></div><nav class="footer-nav" aria-label="Footer navigation">{n}</nav></div><div class="wrap copyright">© 2020 Intelligent &amp; Immersive Media Lab, Changwon National University.</div></footer>'''
+ return f'''<footer class="site-footer"><div class="wrap footer-grid"><div><div class="footer-brand">{logo('imlab-short-white.webp','지능형 실감미디어 연구실','footer-lab-logo')}{logo('university-kor-white.webp','국립창원대학교','footer-university-logo')}</div><p>경상남도 창원시 의창구 창원대학로 20, 4호관(EON관) 201, 202호 · <a href="tel:+82552133098">055-213-3098</a> · <a href="mailto:sjyu@changwon.ac.kr">sjyu@changwon.ac.kr</a></p></div><nav class="footer-nav" aria-label="Footer navigation">{n}</nav></div><div class="wrap copyright">© 2020 Intelligent &amp; Immersive Media Lab, Changwon National University.</div></footer>'''
 def media(src,caption,kind='photo'):
  return f'<button class="image-open {kind}" type="button" data-image="{esc(src)}" data-caption="{esc(caption)}" aria-label="{esc(caption or "이미지")} 확대"><img src="{esc(src)}" alt="{esc(caption)}" loading="lazy" decoding="async"></button>'
 def photo_info(c):
@@ -162,8 +162,8 @@ for title,a,b in [('박사과정 (Ph.D Course)',5,8),("석박사과정 (Combined
  cards=student_grid(a,b)
  current+=f'<div class="member-group"><h3>{esc(title)}</h3>{cards if cards!="<div class=\"member-grid\"></div>" else "<p class=\"empty-note\">공개된 구성원 정보 없음</p>"}</div>'
 # Media cards preserve the captions and actual YouTube identifiers.
-def videos(sections):
- cards=[]
+def videos(sections, separate_text=False):
+ cards=[];text_items=[]
  for s in sections:
   for c in s['columns']:
    h=clean(c['html'])
@@ -181,9 +181,13 @@ def videos(sections):
       if not (ROOT/thumb.removeprefix('./')).exists():thumb=f'https://i.ytimg.com/vi/{pending}/mqdefault.jpg'
       cards.append(f'<article class="video-card"><button class="video-trigger" data-video="{pending}" type="button" aria-label="{esc(cap)} 영상 재생"><img src="{thumb}" alt="{esc(cap)}" loading="lazy" decoding="async" width="320" height="180"><span class="play-button" aria-hidden="true">▶</span></button><div class="video-caption"><p>{esc(cap)}</p><a class="video-external" href="https://www.youtube.com/watch?v={pending}" target="_blank" rel="noopener noreferrer">YouTube ↗</a></div></article>')
       pending=None
-     else:cards.append(f'<article class="text-project"><p>{esc(cap)}</p></article>')
- return '<div class="video-grid">'+''.join(cards)+'</div>'
-member_page=page('members',block('members','professor','Professor',professor)+block('members','current','Current Members',current)+block('members','alumni','Alumni',student_grid(15,24))+block('members','undergraduate','Undergraduate',videos(people[25:31])))
+     else:
+      if separate_text:text_items.append(f'<li>{esc(cap.lstrip("○ "))}</li>')
+      else:cards.append(f'<article class="text-project"><p>{esc(cap)}</p></article>')
+ result='<div class="video-grid">'+''.join(cards)+'</div>'
+ if text_items:result+='<ul class="undergraduate-text-list">'+''.join(text_items)+'</ul>'
+ return result
+member_page=page('members',block('members','professor','Professor',professor)+block('members','current','Current Members',current)+block('members','alumni','Alumni',student_grid(15,24))+block('members','undergraduate','Undergraduate',videos(people[25:31],separate_text=True)))
 # Research interests: use original descriptions and detailed terms together.
 details=[plain(v) for v in re.findall(r'<p[^>]*>(.*?)</p>',col_html(research['sections'][3]),re.S)]
 research_cards=''
@@ -225,7 +229,7 @@ def publist(group):
  return body
 ys=sorted({v['year'] for vs in publications.values() for v in vs if v['year']},reverse=True)
 filter_html='<div class="pub-toolbar"><label class="search-field"><span>연구실적 검색</span><input id="pub-search" type="search" placeholder="제목, 저자, 등록번호, DOI 검색"></label><label>연도<select id="pub-year"><option value="">전체 연도</option>'+''.join(f'<option value="{y}">{y}</option>' for y in ys)+'</select></label><span id="pub-count" aria-live="polite"></span></div><p class="no-results" hidden>검색 결과가 없습니다.</p>'
-pub_groups=[('journals','Journals',['International Journals','Domestic Journals']),('conferences','Conferences',['International Conferences','International Conference Proceedings','Domestic Conferences']),('books','Books',['Books']),('patents','Intellectual Property',['International Patents','Domestic Patents','Software Copyrights'])]
+pub_groups=[('journals','Journals',['International Journals','Domestic Journals']),('conferences','Conferences',['International Conferences','International Conference Proceedings','Domestic Conferences']),('books','Books',['Books']),('patents','Patents',['International Patents','Domestic Patents','Software Copyrights'])]
 pub_page=page('publications',filter_html+''.join(block('publications',k,t,publist(names),class_='publication-section') for k,t,names in pub_groups))
 # Gallery: one captioned card per original image, not inherited row groupings.
 def gallery_grid(ss):
@@ -260,7 +264,7 @@ def lecture_list(s):
  return '<div class="lecture-list">'+result+'</div>'
 lecture_page=page('lectures',block('lectures','present','Present',lecture_list(lectures[3]))+block('lectures','previous','Previous',lecture_list(lectures[5])))
 # Contact: recruitment and lab rules belong exclusively in this top-level page.
-contact_location=f'''<div class="contact-layout"><article class="contact-info"><h3>국립창원대학교 지능형 실감미디어 연구실</h3><dl class="info-list"><div><dt>교수 연구실</dt><dd>국립창원대학교 국제교류원(사림아너스) 203호</dd></div><div><dt>학생 연구실</dt><dd>4호관(EON관) 201호·202호</dd></div><div><dt>주소</dt><dd>경상남도 창원시 의창구 창원대학로 20 (51140)</dd></div><div><dt>Email</dt><dd><a href="mailto:sjyu@changwon.ac.kr">sjyu@changwon.ac.kr</a></dd></div><div><dt>Tel.</dt><dd><a href="tel:+82552133098">055-213-3098</a></dd></div></dl></article><article class="location-card"><div class="campus-graphic">{logo("university-kor.png","국립창원대학교")}</div><div><h3>찾아오시는 길</h3><p>국립창원대학교 4호관(EON관) 및 국제교류원(사림아너스)</p><a class="button secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Changwon+National+University" target="_blank" rel="noopener noreferrer">캠퍼스 위치 보기 ↗</a></div></article></div>'''
+contact_location=f'''<div class="contact-layout"><article class="contact-info"><h3>국립창원대학교 지능형 실감미디어 연구실</h3><dl class="info-list"><div><dt>교수 연구실</dt><dd>국립창원대학교 국제교류원(사림아너스) 203호</dd></div><div><dt>학생 연구실</dt><dd>국립창원대학교 4호관(EON관) 201호·202호</dd></div><div><dt>주소</dt><dd>경상남도 창원시 의창구 창원대학로 20 (51140)</dd></div><div><dt>Email</dt><dd><a href="mailto:sjyu@changwon.ac.kr">sjyu@changwon.ac.kr</a></dd></div><div><dt>Tel.</dt><dd><a href="tel:+82552133098">055-213-3098</a></dd></div></dl></article><article class="location-card"><div class="campus-graphic">{logo("university-kor.png","국립창원대학교")}</div><div><h3>찾아오시는 길</h3><p>국립창원대학교 4호관(EON관) 및 국제교류원(사림아너스)</p><a class="button secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Changwon+National+University" target="_blank" rel="noopener noreferrer">캠퍼스 위치 보기 ↗</a></div></article></div>'''
 recruit_raw=col_html(recruitment['detail'][0]);recruit_ps=re.findall(r'<p[^>]*>(.*?)</p>',recruit_raw,re.S)
 recruit_parts=[];title='';rows=[];intro_text=''
 for p in recruit_ps:
@@ -290,13 +294,36 @@ header=f'''<header class="site-header"><div class="wrap header-inner"><a href="#
 document=f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IMLab | 지능형 실감미디어 연구실 · 국립창원대학교</title><meta name="description" content="국립창원대학교 지능형 실감미디어 연구실 | Spatial AI, Computer Vision, XR, Digital Twins, Generative AI"><meta property="og:title" content="IMLab | 지능형 실감미디어 연구실"><meta property="og:image" content="https://cwnuimlab.github.io/{lab['hero']}"><meta property="og:url" content="https://cwnuimlab.github.io/"><link rel="canonical" href="https://cwnuimlab.github.io/"><link rel="icon" href="./favicon.ico"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css"><link rel="stylesheet" href="./assets/css/style.css?v={css_version}"><script defer src="./assets/js/main.js?v={js_version}"></script></head><body data-active-page="home"><a class="skip" href="#main">본문 바로가기</a>{header}<main id="main">{all_pages}</main>{footer()}<dialog class="media-dialog"><button class="dialog-close" type="button" aria-label="닫기">×</button><div class="dialog-content"></div></dialog><button class="back-top" type="button" aria-label="맨 위로 이동" hidden>↑</button><noscript><p class="noscript">메뉴 전환을 사용하려면 JavaScript를 활성화하세요.</p><style>.page-panel[hidden]{{display:block!important}}</style></noscript></body></html>'''
 # Normalize known contact strings without altering other content.
 document=document.replace('○ sjyu@changwon.ac.kr / 055-213-3098','○ <a href="mailto:sjyu@changwon.ac.kr">sjyu@changwon.ac.kr</a> / <a href="tel:+82552133098">055-213-3098</a>')
-(ROOT/'index.html').write_text(document,encoding='utf-8')
-# Preserve previously published URLs as canonical hash-route aliases.
+# Every entry path receives a real HTML document with the correct initial page,
+# root-relative assets, and top-level canonical. The main script switches panels
+# and normalizes directory slashes and legacy hash URLs.
+route_names={route for route in ROUTES}
+route_names.update(route+'/'+key for route,(_,_,tabs) in ROUTES.items() for key,_ in tabs)
+document=re.sub(r'href="#([^"]+)"',lambda m:'href="/'+m[1]+'"' if m[1] in route_names else m[0],document)
+document=document.replace('="./assets/','="/assets/').replace('="./favicon.ico"','="/favicon.ico"')
+def entry_document(page_name):
+ title=('IMLab' if page_name=='home' else ROUTES[page_name][0]+' | IMLab')+' · 국립창원대학교'
+ canonical='https://cwnuimlab.github.io/'+page_name
+ out=re.sub(r'<title>.*?</title>','<title>'+esc(title)+'</title>',document,count=1)
+ out=out.replace('content="https://cwnuimlab.github.io/"><link rel="canonical" href="https://cwnuimlab.github.io/"','content="'+canonical+'"><link rel="canonical" href="'+canonical+'"',1)
+ out=out.replace('<body data-active-page="home">','<body data-active-page="'+page_name+'">',1)
+ if page_name!='home':
+  out=out.replace('data-page="home" id="page-home" aria-label="Home">','data-page="home" id="page-home" aria-label="Home" hidden>',1)
+  out=re.sub(r'(data-page="'+page_name+r'"[^>]+) hidden>',r'\1>',out,count=1)
+ return out
+entries={name:entry_document(name) for name in ROUTES}
+(ROOT/'index.html').write_text(entries['home'],encoding='utf-8')
+for route in sorted(route_names):
+ path=ROOT/route/'index.html';path.parent.mkdir(parents=True,exist_ok=True)
+ path.write_text(entries[route.split('/')[0]],encoding='utf-8')
+# Legacy directory aliases render the canonical parent without an extra network hop.
 for old,route in ALIASES.items():
+ if old.rstrip('/') in route_names:continue
  path=ROOT/old/'index.html';path.parent.mkdir(parents=True,exist_ok=True)
- target='/#'+route
- path.write_text(f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(route.split("/")[0].title())} | IMLab</title><link rel="canonical" href="https://cwnuimlab.github.io/{target[1:]}"><meta http-equiv="refresh" content="0; url={esc(target)}"></head><body data-active-page="home"><p><a href="{esc(target)}">IMLab 홈페이지에서 계속 보기</a></p></body></html>',encoding='utf-8')
-(ROOT/'404.html').write_text('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>페이지를 찾을 수 없습니다 | IMLab</title><body><h1>페이지를 찾을 수 없습니다.</h1><a href="/#home">홈으로 돌아가기</a></body></html>',encoding='utf-8')
-(ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://cwnuimlab.github.io/</loc></url></urlset>',encoding='utf-8')
+ path.write_text(entries[route.split('/')[0]],encoding='utf-8')
+(ROOT/'404.html').write_text('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>페이지를 찾을 수 없습니다 | IMLab</title></head><body><h1>페이지를 찾을 수 없습니다.</h1><p><a href="/home">홈으로 돌아가기</a></p></body></html>',encoding='utf-8')
+# Subsections are anchors within the same parent content: use their parent
+# canonical and list the distinct page documents in the sitemap.
+(ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>https://cwnuimlab.github.io/'+r+'</loc></url>' for r in ROUTES)+'</urlset>',encoding='utf-8')
 (ROOT/'.nojekyll').touch()
-print('Built 8 unified page panels and',len(ALIASES),'legacy URL aliases.')
+print('Built',len(route_names),'real page paths and legacy aliases.')

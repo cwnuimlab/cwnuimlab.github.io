@@ -15,7 +15,7 @@ python build.py
 python -m http.server 8000
 ```
 
-메뉴는 `/#members`, 하위 목차는 `/#members/professor` 형식이며 기존 URL은 대응 섹션으로 이동한다.
+메뉴는 `/members`, 하위 목차는 `/members/professor` 형식이다. 경로별 실제 HTML을 생성하며 History API로 전환한다. 기존 해시 링크와 이전 디렉터리 주소도 대응 섹션으로 정규화된다. 각 하위 목차는 상위 페이지와 본문을 공유하므로 canonical은 상위 페이지이다.
 
 ### 자동 연동
 - `data/publications.json`의 국제·국내 저널 기록을 추가하거나 수정한 후 `python build.py`를 실행하면 Publications와 Home의 Recent Publications(최신 5편)가 함께 생성됩니다. 날짜는 DOI 앞의 서지정보 기준이며, 채택일(Accepted)은 별도 표시합니다. 형식이 특수한 경우 `title`, `authors`, `venue` 필드를 지정할 수 있습니다.
@@ -23,4 +23,4 @@ python -m http.server 8000
 - 생성된 `index.html`을 직접 수정하지 말고 원본 JSON 및 `build.py`를 수정합니다.
 - `assets/images/logos/`에는 제공받은 투명 배경 로고 9종의 원본을 보관합니다. 홈 헤더와 푸터는 흰색 로고, 세부 페이지는 청색 로고를 사용합니다.
 - Gallery의 Activities 및 Awards는 각각 하나의 연속 그리드에서 행사 날짜 기준 최신순으로 정렬합니다. Awards의 `award_sort_date`는 확인 가능한 날짜로 기록하고 동일 행사 안에서는 수상 등급 및 번호 순서로 표시합니다. 날짜가 확인되지 않은 수상 기록은 해당 연도의 날짜 확인 기록 뒤에 배치합니다. 기자재는 연도별 자료가 아니므로 기존 순서를 유지합니다.
-- Publications의 Intellectual Property에는 International Patents, Domestic Patents, Software Copyrights가 포함됩니다. 기존 `/#publications/patents` 주소를 유지합니다. 저작권 기록은 등록증·프로그램등록부에 기재된 명칭을 그대로 사용합니다. C-2026-057310의 등록증 기재 명칭은 “지원하는”으로 끝나므로 전체 등록명 확인 후 보완할 수 있습니다.
+- Publications의 Patents에는 International Patents, Domestic Patents, Software Copyrights가 포함됩니다. `/publications/patents` 주소 및 기존 해시 주소를 지원합니다. 저작권 기록은 등록증·프로그램등록부에 기재된 명칭을 그대로 사용합니다. C-2026-057310은 확인된 전체 등록 명칭으로 표기합니다.

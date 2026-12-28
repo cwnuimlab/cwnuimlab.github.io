@@ -228,3 +228,62 @@ body[data-active-page="home"] .brand .lab-brand-text strong,body[data-active-pag
 .research-subtopics{align-items:stretch}
 .research-subtopic{display:flex;flex-direction:column}
 .research-evidence{margin-top:auto}
+
+/* Home introduction: ordinary reading layout expands into a full-width image scene. */
+.home-intro-scene{position:relative;--intro-rest:1}
+.intro-stage{position:relative;padding:66px 0;background:#fff;isolation:isolate}
+.intro-picture{margin:0;min-width:0;overflow:hidden;border-radius:16px;box-shadow:var(--shadow)}
+.intro-picture .intro-visual{width:100%;height:auto;display:block;box-shadow:none;border:none;border-radius:0}
+.intro-copy{position:relative;z-index:2}
+.intro-copy p{max-width:550px}
+.home-intro-scene.is-scroll-ready{padding-bottom:240px}
+.is-scroll-ready .intro-stage{position:sticky;top:var(--nav);height:clamp(485px,64vh,630px);padding:0;display:flex;align-items:center;overflow:hidden;overflow:clip}
+.is-scroll-ready .intro-grid{display:block;position:static}
+.is-scroll-ready .intro-copy{width:min(44%,540px);max-width:100%;padding:25px 0}
+.is-scroll-ready .intro-picture{position:absolute;z-index:0;top:calc(52px * var(--intro-rest));bottom:calc(52px * var(--intro-rest));left:calc((50% + 24px) * var(--intro-rest));right:calc(max(32px, (100% - var(--wrap))/2) * var(--intro-rest));border-radius:calc(16px * var(--intro-rest));box-shadow:none}
+.is-scroll-ready .intro-picture .intro-visual{width:100%;height:100%;object-fit:cover;object-position:center}
+.is-scroll-ready .intro-stage:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(5,19,39,.94) 0%,rgba(5,19,39,.85) 23%,rgba(5,19,39,.59) 43%,rgba(5,19,39,.10) 70%,transparent 100%);transition:opacity .22s ease}
+.is-scroll-ready.is-immersive .intro-stage{background:#0c2139}
+.is-scroll-ready.is-immersive .intro-stage:after{opacity:1}
+.is-scroll-ready.is-immersive .intro-copy h2{color:#fff}
+.is-scroll-ready.is-immersive .intro-copy p{color:#eef5fa;text-shadow:0 1px 8px #08182d55}
+.is-scroll-ready.is-immersive .intro-copy h2{text-shadow:0 2px 12px #08182d66}
+
+/* Large research backdrop, three horizontal selection tabs and readable copy. */
+.research-showcase.topics{display:block;border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.research-showcase .topic-stage{position:relative;isolation:isolate;display:grid;min-height:clamp(390px,43vw,530px);overflow:hidden;background:#0e223a;cursor:grab;touch-action:pan-y;user-select:none;--topic-pan-x:0px;--topic-pan-y:0px}
+.research-showcase .topic-stage.is-dragging{cursor:grabbing}
+.topic-backdrops{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.topic-backdrops .topic-backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transform:translate3d(var(--topic-pan-x),var(--topic-pan-y),0) scale(1.045);transition:opacity .48s ease,transform .28s ease-out;will-change:opacity,transform}
+.topic-backdrops .topic-backdrop.is-current{opacity:1}
+.research-showcase .topic-stage:after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,18,35,.90) 0%,rgba(5,18,35,.76) 25%,rgba(5,18,35,.37) 52%,rgba(5,18,35,0) 82%)}
+.research-showcase .topic-panel{position:relative;grid-area:1/1;display:flex;align-items:center;z-index:2;border:0;padding:clamp(25px,5vw,66px);min-width:0}
+.research-showcase .topic-panel:not([hidden]) .topic-copy{animation:topic-copy-in .38s ease-out both}
+@keyframes topic-copy-in{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}
+.research-showcase .topic-copy{max-width:485px;width:47%;padding:0;user-select:text;cursor:auto}
+.research-showcase .topic-copy h3{color:white;font-size:clamp(1.75rem,3.15vw,2.95rem);line-height:1.14;letter-spacing:-.038em;font-weight:800;word-break:keep-all;margin:0 0 18px;overflow-wrap:anywhere;text-shadow:0 2px 18px #06182d70}
+.research-showcase .topic-copy p{color:#eef5fa;font-size:clamp(.96rem,1.22vw,1.13rem);line-height:1.75;margin:0 0 24px;text-shadow:0 1px 7px #06182d88}
+.topic-detail-link{display:inline-flex;align-items:center;gap:12px;color:#fff;font-size:.94rem;font-weight:690;border:1px solid #dbeaf4b8;border-radius:7px;padding:9px 16px;background:#071c3542;transition:background .18s,color .18s}
+.topic-detail-link:hover{background:#fff;color:#123c5b}
+.research-showcase .topic-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0;background:#fff}
+.research-showcase .topic-tab{position:relative;min-height:73px;min-width:0;gap:8px;border-radius:0;border:0;border-right:1px solid var(--border);padding:15px 21px;font-weight:680;font-size:clamp(.84rem,1.1vw,1.04rem);line-height:1.35;text-align:left}
+.research-showcase .topic-tab:last-child{border-right:0}
+.research-showcase .topic-tab:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:#1775a6;transform:scaleX(0);transition:transform .2s}
+.research-showcase .topic-tab[aria-selected=true]{background:#eaf4f9;border-color:var(--border);color:#11587d}
+.research-showcase .topic-tab[aria-selected=true]:after{transform:scaleX(1)}
+.research-showcase .topic-tab:focus-visible{outline-offset:-5px}
+.research-showcase .topic-arrow{flex-shrink:0}
+.research-showcase .topic-backdrop{max-height:none}
+.professor-award-table{border-collapse:collapse;table-layout:fixed;width:100%;font-size:.95rem;color:#344e60}
+.professor-award-table .award-year{width:78px}
+.professor-award-table .award-issuer{width:29%}
+.professor-award-table th,.professor-award-table td{padding:12px 14px;text-align:left;vertical-align:top;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.professor-award-table th{background:#eaf2f7;color:#153f60;font-weight:720;border-bottom:1px solid #cfdee8}
+.professor-award-table td{border-bottom:1px solid #deE8ee}
+.professor-award-table tr:last-child td{border-bottom:0}
+.professor-award-table td:first-child{font-variant-numeric:tabular-nums;font-weight:660;color:#28618a}
+#members-undergraduate .text-project{align-self:start;min-height:90px;display:flex;align-items:center;padding:16px;background:#fff}
+#members-undergraduate .text-project p{font-weight:650;color:var(--ink);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:900px){.intro-stage{padding:48px 0}.research-showcase .topic-copy{width:68%}.research-showcase .topic-stage:after{background:linear-gradient(90deg,#07182cdd,#07182c85 50%,#07182c12 100%)}}
+@media(max-width:640px){.intro-stage{padding:36px 0}.intro-picture{margin-top:0}.research-showcase .topic-stage{min-height:340px}.research-showcase .topic-panel{padding:25px 22px;align-items:flex-end}.research-showcase .topic-copy{width:100%;max-width:100%}.research-showcase .topic-copy h3{font-size:1.63rem}.research-showcase .topic-copy p{font-size:.91rem;margin-bottom:16px}.research-showcase .topic-stage:after{background:linear-gradient(0deg,#081a30f0 5%,#081a30aa 46%,#081a3020 100%)}.research-showcase .topic-tab{padding:12px 8px;min-height:65px;font-size:.75rem;justify-content:center;text-align:center}.research-showcase .topic-arrow{display:none}.professor-award-table{font-size:.82rem}.professor-award-table .award-year{width:48px}.professor-award-table .award-issuer{width:29%}.professor-award-table th,.professor-award-table td{padding:9px 5px}}
+@media(prefers-reduced-motion:reduce){.research-showcase .topic-backdrop,.research-showcase .topic-tab:after,.research-showcase .topic-detail-link{transition:none!important}.research-showcase .topic-panel:not([hidden]) .topic-copy{animation:none!important}.research-showcase .topic-backdrop{transform:none!important}}

@@ -9,7 +9,7 @@ def esc(value):return html.escape(str(value),quote=True)
 def plain(value):return html.unescape(re.sub(r'<[^>]+>','',value)).strip()
 lab=read('lab'); members=read('members'); research=read('research'); projects=read('projects'); publications=read('publications')['categories']; gallery=read('gallery')['sections']; lectures=read('lectures')['sections']; recruitment=read('recruitment')
 hs=lab['sections']
-research_content=read('research-fields')
+research_content=read('research-fields'); professor_awards=read('professor-awards')
 ROUTES={
  'home':('Home','',[]),
  'members':('Members','교수 및 연구실 구성원',[('professor','Professor'),('current','Current Members'),('alumni','Alumni'),('undergraduate','Undergraduate')]),
@@ -18,7 +18,7 @@ ROUTES={
  'publications':('Publications','논문, 학술대회, 저서 및 지식재산권',[('journals','Journals'),('conferences','Conferences'),('books','Books'),('patents','Patents')]),
  'gallery':('Gallery','연구실 활동, 보유 기자재 및 수상',[('activities','Activities'),('equipment','Equipment'),('awards','Awards')]),
  'lectures':('Lectures','강의 및 교육 활동',[('present','Present'),('previous','Previous')]),
- 'contact':('Contact','연구실 위치, 연락처 및 연구생 모집',[('location','Contact & Location'),('recruitment','Recruitment')])
+ 'contact':('Contact','연구실 위치, 연락처 및 연구생 모집',[('location','Location'),('recruitment','Recruitment')])
 }
 ALIASES={'members/':'members','members/professors/':'members/professor','members/members/':'members/current','research/':'research','projects/':'projects','publications/':'publications','publications/journals/':'publications/journals','publications/conferences/':'publications/conferences','publications/books/':'publications/books','publications/patents/':'publications/patents','news/':'gallery/activities','gallery/':'gallery','lectures/':'lectures','contact/':'contact','recruitment/':'contact/recruitment'}
 def url(route,fragment=None):return '#'+route+('/'+fragment if fragment else '')
@@ -54,7 +54,7 @@ def lab_brand():
  return logo('imlab-symbol.png','','lab-symbol')+'<span class="lab-brand-text"><strong>지능형 실감미디어 연구실</strong><small lang="en">Intelligent &amp; Immersive Media Lab.</small></span>'
 def footer():
  n=''.join(f'<a href="#{k}">{v[0]}</a>' for k,v in ROUTES.items())
- return f'''<footer class="site-footer"><div class="wrap footer-grid"><div><div class="footer-brand"><a class="footer-lab-brand" href="#home" aria-label="지능형 실감미디어 연구실 홈페이지">{lab_brand()}</a>{logo('university-kor-white.webp','국립창원대학교','footer-university-logo')}</div><p>경상남도 창원시 의창구 창원대학로 20, 4호관(EON관) 201, 202호 · <a href="tel:+82552133098">055-213-3098</a> · <a href="mailto:sjyu@changwon.ac.kr">sjyu@changwon.ac.kr</a></p></div><nav class="footer-nav" aria-label="Footer navigation">{n}</nav></div><div class="wrap copyright">© 2020 Intelligent &amp; Immersive Media Lab, Changwon National University.</div></footer>'''
+ return f'''<footer class="site-footer"><div class="wrap footer-grid"><div><div class="footer-brand"><a class="footer-lab-brand" href="#home" aria-label="지능형 실감미디어 연구실 홈페이지">{lab_brand()}</a>{logo('university-kor-white.webp','국립창원대학교','footer-university-logo')}</div><p>경상남도 창원시 의창구 창원대학로 20, 4호관(EON관) 201, 202호<br><a href="tel:+82552133098">055-213-3098</a> · <a href="mailto:sjyu@changwon.ac.kr">sjyu@changwon.ac.kr</a></p></div><nav class="footer-nav" aria-label="Footer navigation">{n}</nav></div><div class="wrap copyright">© 2020 Intelligent &amp; Immersive Media Lab, Changwon National University.</div></footer>'''
 def media(src,caption,kind='photo'):
  return f'<button class="image-open {kind}" type="button" data-image="{esc(src)}" data-caption="{esc(caption)}" aria-label="{esc(caption or "이미지")} 확대"><img src="{esc(src)}" alt="{esc(caption)}" loading="lazy" decoding="async"></button>'
 def photo_info(c):
@@ -118,13 +118,14 @@ def activity_sort_key(c):
 activity_cols=sorted((c for s in gallery_section('[연구실 주요 활동]') for c in s['columns'] if c['image_count'] and not c.get('hidden_from_activities')),key=activity_sort_key,reverse=True)
 home_activity_cards=''.join(figure(c) for c in activity_cols)
 carousel=f'''<div class="activity-carousel" aria-label="연구실 활동 슬라이드"><div class="carousel-track" id="home-activity-track" tabindex="0" aria-label="연구실 활동 사진">{home_activity_cards}</div><div class="carousel-controls"><button class="carousel-button" type="button" data-carousel-prev aria-controls="home-activity-track" aria-label="이전 활동">←</button><button class="carousel-button carousel-toggle" type="button" data-carousel-toggle aria-controls="home-activity-track" aria-label="자동 스크롤 일시 정지" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button><button class="carousel-button" type="button" data-carousel-next aria-controls="home-activity-track" aria-label="다음 활동">→</button></div></div>'''
-topic_buttons=''.join(f'<button class="topic-tab" role="tab" id="topic-tab-{i}" aria-controls="topic-panel-{i}" aria-selected="{str(i==0).lower()}" tabindex="{0 if i==0 else -1}" data-topic="{i}"><span>{esc(t[0])}</span><span class="topic-arrow" aria-hidden="true">→</span></button>' for i,t in enumerate(topics))
-topic_panels=''.join(f'<div class="topic-panel" id="topic-panel-{i}" role="tabpanel" aria-labelledby="topic-tab-{i}" {"" if i==0 else "hidden"}><img src="{esc(t[2])}" alt="{esc(t[0])}" loading="lazy" decoding="async"><div class="topic-copy"><h3>{esc(t[0])}</h3><p>{esc(t[1])}</p>{link("연구 상세 보기","research/"+research_content["fields"][i]["id"],"text-link")}</div></div>' for i,t in enumerate(topics))
+topic_buttons=''.join(f'<button class="topic-tab" role="tab" id="topic-tab-{i}" aria-controls="topic-panel-{i}" aria-selected="{str(i==0).lower()}" tabindex="{0 if i==0 else -1}" data-topic="{i}"><span>{esc(t[0])}</span><span class="topic-arrow" aria-hidden="true">↗</span></button>' for i,t in enumerate(topics))
+topic_images=''.join(f'<img class="topic-backdrop{" is-current" if i==0 else ""}" src="{esc(t[2])}" alt="" loading="lazy" decoding="async" draggable="false" data-topic-image="{i}">' for i,t in enumerate(topics))
+topic_panels=''.join(f'<div class="topic-panel" id="topic-panel-{i}" role="tabpanel" aria-labelledby="topic-tab-{i}" {"" if i==0 else "hidden"}><div class="topic-copy"><h3>{esc(t[0])}</h3><p>{esc(t[1])}</p>{link("연구 상세 보기","research/"+research_content["fields"][i]["id"],"topic-detail-link")}</div></div>' for i,t in enumerate(topics))
 hero_desc='인공지능과 컴퓨터비전을 기반으로 현실 공간을 인지·이해하고, XR과 디지털 트윈을 통해 현실과 가상 세계를 융합하는 기술을 연구합니다.'
 home=f'''<section class="page-panel home-panel" data-page="home" id="page-home" aria-label="Home">
  <section class="hero" style="--hero:url('/{lab['hero']}')"><div class="wrap hero-inner"><div class="hero-content"><p class="hero-kicker">CHANGWON NATIONAL UNIVERSITY</p><h1>지능형<br>실감미디어 연구실</h1><p class="hero-en">Intelligent &amp; Immersive Media Lab.</p><p class="hero-description">{hero_desc}</p><div class="actions">{link('연구 분야 보기','research','button primary')}{link('연구실 지원 문의','contact/recruitment','button glass')}</div></div></div></section>
- <section class="home-section"><div class="wrap intro-grid"><div class="intro-copy">{intro}</div><img class="intro-visual" src="./{lab['overview_image']}" alt="IMLab 연구 소개" loading="lazy"></div></section>
- <section class="home-section soft"><div class="wrap">{heading("Research Overview","",link("전체 연구 분야","research","text-link"))}<div class="topics"><div class="topic-tabs" role="tablist" aria-label="연구 분야">{topic_buttons}</div>{topic_panels}</div><div class="actions section-actions">{link("프로젝트 보기","projects","button secondary")}</div></div></section>
+ <section class="home-intro-scene" data-intro-scene><div class="intro-stage"><div class="wrap intro-grid"><div class="intro-copy">{intro}</div><figure class="intro-picture"><img class="intro-visual" src="./{lab['overview_image']}" alt="AI·XR·디지털 트윈을 융합한 연구 소개 이미지" loading="lazy" decoding="async"></figure></div></div></section>
+ <section class="home-section soft"><div class="wrap">{heading("Research Overview","",link("전체 연구 분야","research","text-link"))}<div class="topics research-showcase"><div class="topic-stage" data-topic-stage><div class="topic-backdrops" aria-hidden="true">{topic_images}</div>{topic_panels}</div><div class="topic-tabs" role="tablist" aria-label="연구 분야">{topic_buttons}</div></div><div class="actions section-actions">{link("프로젝트 보기","projects","button secondary")}</div></div></section>
  <section class="home-section"><div class="wrap">{heading("Recent Publications","",link("전체 연구실적","publications","text-link"))}<div class="recent-list">{recent_html}</div><div class="actions section-actions">{link("저널 논문","publications/journals","button secondary")}{link("컨퍼런스 논문","publications/conferences","button secondary")}</div></div></section>
  <section class="home-section soft"><div class="wrap">{heading("Lab News & Activities","",link("갤러리 보기","gallery/activities","text-link"))}{carousel}</div></section>
  <section class="home-section"><div class="wrap home-contact"><div>{col_html(hs[7])}<div class="actions">{link("교수 소개","members/professor","button secondary")}{link("연구원 소개","members/current","button secondary")}</div></div><div class="recruit-highlight">{col_html(hs[9])}{link("모집 안내","contact/recruitment","button secondary")}</div></div></section>
@@ -144,7 +145,12 @@ for line in prof_lines[2:]:
  prof_meta+=f'<div><dt>{esc(k.strip())}</dt><dd>{contact_value(v.strip())}</dd></div>'
 prof_details=''
 for title,body in re.findall(r'<h3[^>]*>(.*?)</h3>(.*?)(?=<h3|$)',ph,re.S):
- prof_details+=f'<section class="bio-section"><h3>{esc(plain(title).strip("[]"))}</h3><div class="structured-list">{body}</div></section>'
+ label=plain(title).strip("[]")
+ if label=="Awards":
+  award_rows=''.join(f'<tr><td>{esc(a["date"][:4])}</td><td>{esc(a["title"])}</td><td>{esc(a["issuer"])}</td></tr>' for a in sorted(professor_awards,key=lambda a:a["date"],reverse=True))
+  prof_details+=f'<section class="bio-section professor-awards"><h3>Awards</h3><table class="professor-award-table" aria-label="교수 개인 수상"><colgroup><col class="award-year"><col><col class="award-issuer"></colgroup><thead><tr><th scope="col">연도</th><th scope="col">수상 명칭</th><th scope="col">수여 기관</th></tr></thead><tbody>{award_rows}</tbody></table></section>'
+ else:
+  prof_details+=f'<section class="bio-section"><h3>{esc(label)}</h3><div class="structured-list">{body}</div></section>' 
 professor=f'''<article class="professor-card"><div class="professor-profile"><div class="portrait professor-portrait">{media(prof_src,prof_name)}</div><div class="professor-info"><h3>{esc(prof_name)}</h3><p class="position">{esc(prof_lines[0])}</p><p class="position secondary-text">{esc(prof_lines[1])}</p><dl class="info-list">{prof_meta}</dl></div></div><div class="bio-grid">{prof_details}</div></article>'''
 def student_card(s):
  cols=s['columns'];src=photo_info(cols[0])[0];h=clean(cols[1]['html']);m=re.search(r'<p[^>]*>(.*?)</p>',h,re.S)
@@ -191,7 +197,7 @@ def videos(sections, separate_text=False, research_demo=False):
  result='<div class="video-grid">'+''.join(cards)+'</div>'
  if text_items:result+='<ul class="undergraduate-text-list">'+''.join(text_items)+'</ul>'
  return result
-member_page=page('members',block('members','professor','Professor',professor)+block('members','current','Current Members',current)+block('members','alumni','Alumni',student_grid(15,24))+block('members','undergraduate','Undergraduate',videos(people[25:31],separate_text=True)))
+member_page=page('members',block('members','professor','Professor',professor)+block('members','current','Current Members',current)+block('members','alumni','Alumni',student_grid(15,24))+block('members','undergraduate','Undergraduate',videos(people[25:31])))
 # Research content is authored once; references are resolved from the existing
 # Publications, Projects and Research Demos source records during the build.
 def stable_id(prefix,text):
@@ -372,7 +378,7 @@ for title,rows in recruit_parts:
  recruit_body+=f'<article class="recruit-panel"><h3>{esc(title)}</h3>{bits}</article>'
 recruit_body+='</div><div class="recruit-contact">'+col_html(recruitment['home'][1])+'</div>'
 # Home recruitment intro is preserved on Home; the Notion destination is maintained only here.
-contact_page=page('contact',block('contact','location','Contact & Location',contact_location)+block('contact','recruitment','Recruitment',recruit_body))
+contact_page=page('contact',block('contact','location','Location',contact_location)+block('contact','recruitment','Recruitment',recruit_body))
 all_pages=home+member_page+research_page+project_page+pub_page+gallery_page+lecture_page+contact_page
 css_version=hashlib.sha256((ROOT/'assets/css/style.css').read_bytes()).hexdigest()[:10]
 js_version=hashlib.sha256((ROOT/'assets/js/main.js').read_bytes()).hexdigest()[:10]

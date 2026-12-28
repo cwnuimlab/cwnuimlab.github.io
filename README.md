@@ -29,3 +29,8 @@ python -m http.server 8000
 - `data/research-fields.json`: 3개 연구 분야의 개요, 12개 세부 연구, 기술 흐름도 및 관련 자료 선택자. 논문·과제·데모는 기존 각 데이터에서 빌드 시 해석하고 원문 서지정보 및 실제 레코드 링크를 생성한다. 연결할 실적이 중복되거나 누락된 경우 빌드에서 오류를 표시한다.
 - Research 각 분야는 `/research/spatial-ai`, `/research/xr-digital-twins`, `/research/generative-ai`로 접근할 수 있으며 이전 `/research/interests` 및 기존 해시 링크도 유지된다.
 - `assets/images/logos/imlab-symbol.png`: 제공된 원본 연구실 로고에서 컬러 심볼만 크롭한 투명 PNG. 헤더와 푸터의 연구실명은 실제 선택 가능한 HTML 텍스트로 표시한다. 원래 한·영 로고 파일은 보존한다.
+
+### 홈 및 교수 수상 갱신
+- Home 연구실 소개는 네이티브 스크롤에 따라 기존 대표 이미지가 분할 레이아웃에서 전체 너비 배경으로 확대되고, 스크롤을 되돌리면 복원된다. Research Overview는 기존 연구 이미지 3개를 배경으로 사용하며 탭, 키보드, 좌우 드래그로 전환한다. 과도한 모션을 줄이기 위해 모션 축소 설정을 존중하며 연구 소개의 자동 전환은 수동 탐색으로 변경한다. Lab News & Activities의 자동 스크롤은 그대로 유지한다.
+- `data/professor-awards.json`: 개인 명의 수상 및 공식 수상자 명기가 확인된 실적, 날짜(공식 발표일은 별도 표시), 수여 기관과 출처. Professor의 Awards 표는 연도·수상 명칭·수여 기관을 최신순으로 생성한다. 기업·학생팀·공동 수상 원본은 Gallery 자료에 유지한다.
+- Undergraduate 작품 캡션은 `data/members.json`에서 수정한다. 영상 없는 기록도 같은 작품 그리드의 텍스트 카드로 생성한다.

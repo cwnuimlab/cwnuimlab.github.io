@@ -105,11 +105,13 @@ def gallery_section(title):
  start=next(i for i,s in enumerate(gallery) if s['heading']==title)+1
  end=next((i for i in range(start,len(gallery)) if gallery[i]['heading']),len(gallery))
  return gallery[start:end]
-def activity_sort_key(c):
- value=c.get('activity_sort_date','')
+def gallery_date_key(c,field):
+ value=c.get(field,'')
  if not value:
   m=re.search(r'\b20\d{2}\b',c['text']);value=m[0] if m else ''
  return tuple((list(map(int,value.split('-')))+[0,0,0])[:3]) if value else (0,0,0)
+def activity_sort_key(c):
+ return gallery_date_key(c,'activity_sort_date')
 activity_cols=sorted((c for s in gallery_section('[연구실 주요 활동]') for c in s['columns'] if c['image_count'] and not c.get('hidden_from_activities')),key=activity_sort_key,reverse=True)
 home_activity_cards=''.join(figure(c) for c in activity_cols)
 carousel=f'''<div class="activity-carousel" aria-label="연구실 활동 슬라이드"><div class="carousel-track" id="home-activity-track" tabindex="0" aria-label="연구실 활동 사진">{home_activity_cards}</div><div class="carousel-controls"><button class="carousel-button" type="button" data-carousel-prev aria-controls="home-activity-track" aria-label="이전 활동">←</button><button class="carousel-button carousel-toggle" type="button" data-carousel-toggle aria-controls="home-activity-track" aria-label="자동 스크롤 일시 정지" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button><button class="carousel-button" type="button" data-carousel-next aria-controls="home-activity-track" aria-label="다음 활동">→</button></div></div>'''
@@ -228,7 +230,25 @@ pub_page=page('publications',filter_html+''.join(block('publications',k,t,publis
 # Gallery: one captioned card per original image, not inherited row groupings.
 def gallery_grid(ss):
  return '<div class="photo-grid">'+''.join(figure(c) for s in ss for c in s['columns'] if c['image_count'])+'</div>'
-gallery_page=page('gallery',block('gallery','activities','Activities','<div class="photo-grid">'+home_activity_cards+'</div>')+block('gallery','equipment','Equipment',gallery_grid(gallery_section('[연구실 보유 기자재]')))+block('gallery','awards','Awards',gallery_grid(gallery_section('[연구실 수상 내용]'))))
+def award_sort_key(c):
+ # Keep each award ceremony together; within it, award distinction and suffix number ascend.
+ year,month,day=gallery_date_key(c,'award_sort_date')
+ caption=re.sub(r'\s+',' ',c['text']).strip()
+ award=re.search(r'(최우수상|우수논문상|Best Paper Award|대상|금상|은상|동상|장려상|우수상)\s*(\d*)$',caption,re.I)
+ event=caption[:award.start()].strip() if award else caption
+ # Different spellings of the same KIIT contest in the migrated source.
+ event=event.replace('대학생논문경진대회','대학생 논문경진대회')
+ rank={'대상':0,'금상':1,'최우수상':2,'은상':3,'우수상':4,'우수논문상':4,'best paper award':4,'동상':5,'장려상':6}.get(award[1].lower(),7) if award else 7
+ number=int(award[2] or 0) if award else 0
+ # Group the same event even if one certificate carries day precision and another does not.
+ return (-year,-month,-day,event,rank,number,caption)
+def year_gallery(cols,date_field):
+ # Explicit year boundaries prevent one year's images from spilling into the next year's row.
+ groups=defaultdict(list)
+ for c in cols:groups[gallery_date_key(c,date_field)[0]].append(c)
+ return ''.join(f'<section class="gallery-year"><h3 class="gallery-year-heading">{year if year else "연도 미표기"}</h3><div class="photo-grid">{"".join(figure(c) for c in items)}</div></section>' for year,items in sorted(groups.items(),reverse=True))
+award_cols=sorted((c for s in gallery_section('[연구실 수상 내용]') for c in s['columns'] if c['image_count']),key=award_sort_key)
+gallery_page=page('gallery',block('gallery','activities','Activities',year_gallery(activity_cols,'activity_sort_date'))+block('gallery','equipment','Equipment',gallery_grid(gallery_section('[연구실 보유 기자재]')))+block('gallery','awards','Awards',year_gallery(award_cols,'award_sort_date')))
 # Lectures: keep full source semester and course lines; group into clean timeline rows.
 def lecture_list(s):
  html_=col_html(s);ps=re.findall(r'<p[^>]*>(.*?)</p>',html_,re.S)

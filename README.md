@@ -22,3 +22,4 @@ python -m http.server 8000
 - `data/gallery.json`의 Activities 섹션에서 활동을 추가하고 `activity_sort_date`를 지정하면 Gallery와 Home 캐러셀이 동일한 최신순 목록으로 생성됩니다. 날짜의 정밀도는 확인 가능한 수준에 따라 연도·월·일을 구분합니다. 기존 사진의 날짜가 불명확한 경우 순서 결정용 월/계절 기준을 사용합니다. `hidden_from_activities: true`는 원본을 보존하고 두 화면에서 숨깁니다.
 - 생성된 `index.html`을 직접 수정하지 말고 원본 JSON 및 `build.py`를 수정합니다.
 - `assets/images/logos/`에는 제공받은 투명 배경 로고 9종의 원본을 보관합니다. 홈 헤더와 푸터는 흰색 로고, 세부 페이지는 청색 로고를 사용합니다.
+- Gallery의 Activities 및 Awards는 같은 연도 안의 실제 날짜 최신순으로 정렬하고 연도별로 별도 행을 구성합니다. Awards의 `award_sort_date`는 확인 가능한 날짜로 기록하고 동일 행사 안에서는 수상 등급 및 번호 순서로 표시합니다. 날짜가 확인되지 않은 수상 기록은 해당 연도 그룹의 뒤에 배치합니다. 기자재는 연도별 자료가 아니므로 기존 순서를 유지합니다.

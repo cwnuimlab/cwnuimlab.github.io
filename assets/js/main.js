@@ -78,7 +78,7 @@
     document.body.classList.toggle("home-scrolled",active==="home"&&scrollY>16);
     const back=document.querySelector(".back-top");if(back)back.hidden=scrollY<500;
     const panel=document.querySelector('[data-page="'+active+'"]');
-    if(active==="home"){updateIntroScene();return}
+    if(active==="home")return;
     if(!panel)return;
     const sections=[...panel.querySelectorAll("[data-section]:not([hidden])")];
     if(!sections.length)return;
@@ -195,21 +195,6 @@
     });
     choose(selected);
   });
-  // Expand the lab illustration as the section passes a short, native sticky scroll range.
-  const introScene=document.querySelector("[data-intro-scene]");
-  const introScreen=matchMedia("(min-width: 901px) and (min-height: 620px)");
-  function updateIntroScene(){
-    if(!introScene)return;
-    const enabled=introScreen.matches&&!reduce.matches;
-    introScene.classList.toggle("is-scroll-ready",enabled);
-    if(!enabled){introScene.classList.remove("is-immersive");introScene.style.removeProperty("--intro-rest");return}
-    const top=introScene.getBoundingClientRect().top,offset=header?.offsetHeight||0;
-    const progress=Math.max(0,Math.min(1,(offset-top)/195));
-    introScene.style.setProperty("--intro-rest",String(1-progress));
-    introScene.classList.toggle("is-immersive",progress>.025);
-  }
-  introScreen.addEventListener("change",scheduleScroll);
-  reduce.addEventListener("change",scheduleScroll);
   // Research field showcase: image crossfade, tab/keyboard navigation and deliberate dragging.
   const topics=document.querySelector(".research-showcase");
   const topicTabs=[...topics?.querySelectorAll("[data-topic]")||[]],topicPanels=[...topics?.querySelectorAll("[role=tabpanel]")||[]];

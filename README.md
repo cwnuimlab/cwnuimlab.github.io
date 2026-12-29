@@ -43,3 +43,7 @@ python -m http.server 8000
 - Alumni 강인주 프로필에는 원본을 보존하고 별도 보정본 `members-inju-gang-retouched.jpg`를 참조한다. 중앙 배치, 화이트밸런스, 흰 배경과 옷감 반짝임을 보정한 이미지이다.
 - Alumni 김형진의 흰 티셔츠는 흰 배경과 구분되는 무지 차콜 맨투맨으로 보정하여 별도 `members-hyeongjin-kim-retouched.jpg`를 참조한다. 원본 이미지 보존.
 - Research flow feedback/support lanes retain the original dashed frame, label and separate visual inner card while using a single full-width button: hover, focus, click and keyboard operate across the whole box. The details panel reserves the maximum description height to prevent layout jumps during selection.
+
+### Navigation and mobile images
+- The desktop navigation opens a single submenu on hover, focus or button click. Leaving the menu, switching to another menu, Escape or navigation closes the previous submenu immediately. Mobile uses an exclusive inline accordion.
+- At widths up to 970px Home's two full-width images and Research Overview retain the original image aspect ratios, with readable copy below; Research detail images retain their natural ratio. Desktop layouts remain unchanged. On narrow phones, flowchart columns wrap within the available width while retaining all interactive nodes.
